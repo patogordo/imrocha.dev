@@ -4,7 +4,7 @@
 
 .prose-content {
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --code-bg: #1c2128;
+  --code-bg: #282c34;
 
   @apply w-full text-[1rem] leading-7;
   // Long words, URLs and inline code break instead of widening the page on phones

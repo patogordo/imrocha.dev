@@ -29,7 +29,7 @@ export default defineNuxtConfig({
       markdown: {
         // Same palette as the site (base-100/200/300 come from GitHub Dark Dimmed)
         highlight: {
-          theme: "github-dark-dimmed",
+          theme: "one-dark-pro",
           langs: ["ts", "js", "json", "bash", "vue", "dockerfile", "yaml"],
         },
       },
