@@ -3,7 +3,7 @@ import { appConfig } from "~/config/app";
 
 const links = [
   { label: appConfig.contactMailAddress, href: `mailto:${appConfig.contactMailAddress}` },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/icaromiguel/" },
+  { label: "LinkedIn", href: appConfig.linkedinUrl },
   { label: "GitHub", href: `https://github.com/${appConfig.githubUser}` },
 ];
 </script>

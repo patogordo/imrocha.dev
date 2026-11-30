@@ -92,7 +92,8 @@
     }
   },
   "footer": {
-    "back-to-top": "Voltar ao topo"
+    "back-to-top": "Voltar ao topo",
+    "profiles": "Perfis"
   },
   "blog": {
     "title": "Blog",
