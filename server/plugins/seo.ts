@@ -50,8 +50,16 @@ const TEXT = {
   },
 };
 
-/** Same order the app uses: i18n cookie, then Accept-Language. Bots usually send neither. */
+/** ?lang=, set by the language toggle */
+function askedLang(event: H3Event): Lang | undefined {
+  const { lang } = getQuery(event);
+  return lang === "pt" || lang === "en" ? lang : undefined;
+}
+
+/** Same order the app uses: ?lang=, i18n cookie, then Accept-Language. Bots usually send neither of these two. */
 function requestLang(event: H3Event): Lang {
+  const asked = askedLang(event);
+  if (asked) return asked;
   const cookie = getCookie(event, "i18n_redirected");
   if (cookie === "pt" || cookie === "en") return cookie;
   for (const part of (getRequestHeader(event, "accept-language") ?? "").split(",")) {
@@ -149,7 +157,7 @@ function esc(value: string) {
     .replace(/"/g, "&quot;");
 }
 
-function seoTags(seo: Seo) {
+function seoTags(seo: Seo, asked?: Lang) {
   const url = `${SITE}${seo.path === "/" ? "/" : seo.path}`;
   const image = `${SITE}/og/${seo.lang}.jpg`;
   const imageAlt = TEXT[seo.lang].imageAlt;
@@ -165,7 +173,8 @@ function seoTags(seo: Seo) {
     meta("property", "og:locale", seo.lang === "pt" ? "pt_BR" : "en_US"),
     meta("property", "og:title", seo.title),
     meta("property", "og:description", seo.description),
-    meta("property", "og:url", url),
+    // Scrapers read this address again, so the language asked for goes along
+    meta("property", "og:url", asked ? `${url}?lang=${asked}` : url),
     meta("property", "og:image", image),
     meta("property", "og:image:type", "image/jpeg"),
     meta("property", "og:image:width", "1200"),
@@ -187,7 +196,7 @@ export default defineNitroPlugin((nitroApp) => {
       html.head = html.head.map((chunk) =>
         chunk.replace(/<title>[\s\S]*?<\/title>/g, "").replace(/<meta name="description"[^>]*>/g, ""),
       );
-      html.head.push(seoTags(seo));
+      html.head.push(seoTags(seo, askedLang(event)));
       html.htmlAttrs.push(`lang="${seo.lang === "pt" ? "pt-BR" : "en"}"`);
     } catch (err) {
       console.error("[seo] failed to build meta tags:", err);
