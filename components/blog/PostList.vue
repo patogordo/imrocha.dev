@@ -27,7 +27,8 @@ const formatDate = (date?: string) =>
     <li
       v-for="post in posts"
       :key="post.path"
-      class="grid lg:grid-cols-[14rem_1fr] gap-x-6 gap-y-2 py-8 border-t border-base-100"
+      v-reveal:items
+      class="rule grid lg:grid-cols-[14rem_1fr] gap-x-6 gap-y-2 py-8"
     >
       <p class="text-muted lg:pt-1.5">
         <time :datetime="post.date">{{ formatDate(post.date) }}</time>

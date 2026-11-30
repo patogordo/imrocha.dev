@@ -83,9 +83,9 @@ watch(locale, () => {
 </script>
 
 <template>
-  <form class="grid sm:grid-cols-2 gap-x-6 gap-y-5" novalidate @submit="onSubmit">
+  <form v-auto-animate class="grid sm:grid-cols-2 gap-x-6 gap-y-5" novalidate @submit="onSubmit">
     <Field v-for="field in fields" :key="field.name" v-slot="{ field: input, errorMessage }" :name="field.name">
-      <div :class="field.wide ? 'sm:col-span-2' : ''">
+      <div v-auto-animate :class="field.wide ? 'sm:col-span-2' : ''">
         <label :for="field.name" class="block mb-2 text-sm font-medium">{{ $t(`contact-me.form.${field.name}`) }}</label>
         <component
           :is="field.as"
@@ -106,18 +106,37 @@ watch(locale, () => {
     <div class="sm:col-span-2">
       <button type="submit" class="btn-primary max-sm:w-full" :disabled="contactMeStatus === 'pending'">
         {{ $t(contactMeStatus === "pending" ? "contact-me.form.submitting" : "contact-me.form.submit") }}
+        <svg v-if="contactMeStatus === 'pending'" viewBox="0 0 44 14" class="w-11 ml-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <path class="scribble" pathLength="1" d="M2 9c6-9 10-9 10-1s6 6 9-2 8-5 8 1 5 6 13-3" />
+        </svg>
       </button>
-      <p role="status" class="mt-4 empty:hidden" :class="contactMeStatus === 'error' ? 'text-error-500' : ''">
-        <template v-if="contactMeStatus === 'success'">{{ $t("contact-me.form.success") }}</template>
-        <template v-else-if="contactMeStatus === 'error'">{{ $t("contact-me.form.error", { email: appConfig.contactMailAddress }) }}</template>
-      </p>
+      <div v-auto-animate role="status">
+        <p v-if="contactMeStatus === 'success'" class="flex items-center gap-3 mt-4 text-lg">
+          <svg viewBox="0 0 28 24" class="w-7 shrink-0 text-primary-500" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="stroke" pathLength="1" d="M3 13c3 2 5 5 6.500 8C13 13 18 6 25 3" />
+          </svg>
+          {{ $t("contact-me.form.success") }}
+        </p>
+        <p v-else-if="contactMeStatus === 'error'" class="mt-4 text-error-500">
+          {{ $t("contact-me.form.error", { email: appConfig.contactMailAddress }) }}
+        </p>
+      </div>
     </div>
   </form>
 </template>
 
 <style lang="scss" scoped>
 .field {
-  @apply w-full h-12 px-4 rounded border border-muted bg-base-300 transition-colors hover:border-ink;
+  @apply w-full h-12 px-4 rounded border border-muted bg-base-300 hover:border-ink;
+  // The blue line under the field is drawn while it has the focus
+  background: linear-gradient(var(--primary-500), var(--primary-500)) 0 100% / 0 3px no-repeat var(--base-300);
+  transition:
+    background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.2s;
+
+  &:focus {
+    background-size: 100% 3px;
+  }
 
   &[aria-invalid] {
     @apply border-error-500;

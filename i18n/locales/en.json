@@ -27,7 +27,7 @@
     "languages": "In {list}",
     "flaggleversus": {
       "description": "A flag guessing game for phones. It has six solo modes, real-time matches with friends and a daily challenge with a ranking.",
-      "stack": "Nuxt, Nitro, MongoDB and Ably"
+      "stack": "Nuxt, Nitro, MongoDB and WebSockets"
     },
     "tonebook": {
       "description": "Sends the tones of well-known songs to the LIVTRA NanoCore pedal, straight from the browser. I reverse engineered its SysEx commands.",

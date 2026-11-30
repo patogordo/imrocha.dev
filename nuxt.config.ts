@@ -3,6 +3,7 @@ export default defineNuxtConfig({
   compatibilityDate: "2024-09-27",
   ssr: false,
   app: {
+    pageTransition: { name: "page", mode: "out-in" },
     head: {
       link: [
         { rel: "icon", type: "image/svg+xml", href: "/logo.svg" },

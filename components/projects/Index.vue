@@ -56,7 +56,7 @@ const languages = (codes: string[]) => {
 <template>
   <section id="projects" class="section bg-base-200">
     <div class="wrap">
-      <h2 class="title">{{ $t("projects.title") }}</h2>
+      <h2 v-reveal class="title">{{ $t("projects.title") }}</h2>
       <p class="mt-3 text-lg">{{ $t("projects.description") }}</p>
 
       <ul role="list" class="grid lg:grid-cols-2 gap-x-6 gap-y-16 lg:gap-y-24 mt-12">
@@ -64,6 +64,7 @@ const languages = (codes: string[]) => {
         <li
           v-for="(project, index) in projects"
           :key="project.id"
+          v-reveal:project
           class="group"
           :class="index === 0 ? 'lg:col-span-2 lg:grid lg:grid-cols-12 lg:gap-x-6' : ''"
         >
@@ -73,7 +74,7 @@ const languages = (codes: string[]) => {
             rel="noopener noreferrer"
             tabindex="-1"
             aria-hidden="true"
-            class="block aspect-video overflow-hidden rounded bg-base-100"
+            class="shot block aspect-video overflow-hidden rounded bg-base-100"
             :class="index === 0 ? 'lg:col-span-8 lg:order-2' : ''"
           >
             <NuxtImg
@@ -84,11 +85,11 @@ const languages = (codes: string[]) => {
               :sizes="index === 0 ? '100vw lg:880px' : '100vw lg:640px'"
               format="webp"
               loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </a>
 
-          <div :class="index === 0 ? 'lg:col-span-4 max-lg:mt-6' : 'mt-6'">
+          <div class="text" :class="index === 0 ? 'lg:col-span-4 max-lg:mt-6' : 'mt-6'" :style="{ '--i': 6 }">
             <h3 class="text-[1.375rem] lg:text-[1.75rem] tracking-[-0.02em]" translate="no">{{ project.name }}</h3>
             <p class="mt-3 max-w-[38rem] leading-relaxed">{{ $t(`projects.${project.id}.description`) }}</p>
             <p class="mt-3 text-sm text-muted">

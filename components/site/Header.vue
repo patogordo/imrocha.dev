@@ -33,7 +33,7 @@ const closeMenu = () => menu.value?.hidePopover();
           v-for="link in links"
           :key="link.to"
           :to="link.to"
-          class="py-2.5 transition-colors hover:text-primary-500 aria-[current=page]:text-primary-500"
+          class="nav-link py-2.5 transition-colors hover:text-primary-500 aria-[current=page]:text-primary-500"
           :aria-current="link.to === '/blog' && $route.path.startsWith('/blog') ? 'page' : undefined"
         >
           {{ $t(link.label) }}

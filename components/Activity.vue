@@ -11,12 +11,20 @@ const profiles = [
 // If the route fails the section stays hidden
 const { data } = useFetch("/api/activity", { server: false, lazy: true });
 
-const title = computed(() =>
-  t("activity.title", {
-    total: data.value?.total.toLocaleString(locale.value),
-    sources: data.value?.sources.join(" & "),
-  }),
-);
+const titleWith = (total = 0) =>
+  t("activity.title", { total: total.toLocaleString(locale.value), sources: data.value?.sources.join(" & ") });
+const title = computed(() => titleWith(data.value?.total));
+
+// The number counts up the first time the section is on screen; screen readers get the final one
+const section = ref<HTMLElement>();
+const target = ref(0);
+const reduced = usePreferredReducedMotion();
+const count = useTransition(target, { duration: 1400, disabled: () => reduced.value === "reduce" });
+const { stop } = useIntersectionObserver(section, ([entry]) => {
+  if (!entry?.isIntersecting || !data.value) return;
+  target.value = data.value.total;
+  stop();
+});
 
 // Pad the first column so weeks start on Sunday, like on GitHub
 const days = computed(() => {
@@ -48,9 +56,9 @@ watch(days, async () => {
 </script>
 
 <template>
-  <section v-if="days.length" id="activity" class="section">
+  <section v-if="days.length" id="activity" ref="section" class="section">
     <div class="wrap">
-      <h2 class="title max-w-[44rem]">{{ title }}</h2>
+      <h2 v-reveal class="title max-w-[44rem] tabular-nums" :aria-label="title">{{ titleWith(Math.round(count)) }}</h2>
       <p class="mt-3 text-lg">{{ $t("activity.description") }}</p>
 
       <div
@@ -61,13 +69,13 @@ watch(days, async () => {
         :aria-label="title"
       >
         <!-- Fills the page on wide screens; below that each week is 14px and the strip scrolls sideways -->
-        <div class="grid grid-rows-7 grid-flow-col auto-cols-[14px] lg:auto-cols-fr gap-[3px] w-max lg:w-full" aria-hidden="true">
+        <div v-reveal:cells class="grid grid-rows-7 grid-flow-col auto-cols-[14px] lg:auto-cols-fr gap-[3px] w-max lg:w-full" aria-hidden="true">
           <span
             v-for="(day, index) in days"
             :key="day?.date ?? `pad-${index}`"
             class="aspect-square rounded-sm"
             :class="day ? '' : 'invisible'"
-            :style="day ? level(day.level) : undefined"
+            :style="[{ '--week': Math.floor(index / 7) }, day ? level(day.level) : {}]"
             :title="
               day
                 ? $t(

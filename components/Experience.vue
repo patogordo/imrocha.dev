@@ -33,7 +33,7 @@ const duration = (start: string, end = new Date().toISOString().slice(0, 7)) => 
   <section id="experience" class="section">
     <div class="wrap grid lg:grid-cols-2 gap-x-6 gap-y-10">
       <div>
-        <h2 class="title">{{ $t("experience.title") }}</h2>
+        <h2 v-reveal class="title">{{ $t("experience.title") }}</h2>
         <i18n-t keypath="experience.education" tag="p" class="mt-6 max-w-[28rem] text-lg leading-relaxed">
           <template #school>
             <a
@@ -59,7 +59,8 @@ const duration = (start: string, end = new Date().toISOString().slice(0, 7)) => 
         <li
           v-for="job in jobs"
           :key="`${job.company}-${job.role}`"
-          class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 border-t border-base-100 last:border-b"
+          v-reveal:items
+          class="rule grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 last:border-b border-base-100"
         >
           <p class="col-span-2 sm:col-span-1 text-xl lg:text-2xl tracking-[-0.01em]">{{ $t(`experience.roles.${job.role}`) }}</p>
           <p class="row-start-2 text-muted" translate="no">{{ job.company }}</p>

@@ -24,7 +24,7 @@ const stacks: { name: string; items: Item[] }[] = [
       { name: "OpenAPI", icon: "logos:swagger" },
       { name: "Stripe", icon: "simple-icons:stripe", color: "#635bff" },
       { name: "RESTful", icon: "vscode-icons:file-type-rest", size: 24 },
-      { name: "WebSockets", icon: "logos:websocket" },
+      { name: "WebSockets", icon: "fluent-color:link-multiple-24", size: 25 },
       { name: "Microservices", icon: "fluent-color:org-24", size: 26 },
     ],
   },
@@ -71,7 +71,8 @@ const stacks: { name: string; items: Item[] }[] = [
       { name: "Jest", icon: "logos:jest" },
       { name: "Vitest", icon: "logos:vitest" },
       { name: "Playwright", icon: "logos:playwright" },
-      { name: "CI/CD", icon: "devicon:githubactions" },
+      { name: "CI/CD", icon: "fluent-emoji-flat:infinity", size: 24 },
+      { name: "GitHub Actions", icon: "devicon:githubactions" },
       { name: "Observability", icon: "logos:opentelemetry-icon" },
       { name: "Sentry", icon: "simple-icons:sentry", color: "#362d59" },
       { name: "TDD", icon: "fluent-emoji-flat:test-tube", size: 24 },
@@ -83,18 +84,19 @@ const stacks: { name: string; items: Item[] }[] = [
 <template>
   <section id="skills" class="section bg-base-200">
     <div class="wrap">
-      <h2 class="title">{{ $t("skills.title") }}</h2>
+      <h2 v-reveal class="title">{{ $t("skills.title") }}</h2>
 
       <dl class="mt-12">
         <div
           v-for="stack in stacks"
           :key="stack.name"
-          class="grid lg:grid-cols-[12rem_1fr] gap-x-6 gap-y-4 py-6 border-t border-base-100"
+          v-reveal:line
+          class="rule grid lg:grid-cols-[12rem_1fr] gap-x-6 gap-y-4 py-6"
         >
           <dt class="text-xl">{{ $t(`skills.${stack.name}`) }}</dt>
           <dd>
-            <ul role="list" class="flex flex-wrap gap-x-7 gap-y-3">
-              <li v-for="item in stack.items" :key="item.name" class="flex items-center gap-2 text-lg">
+            <ul v-reveal:items role="list" class="flex flex-wrap gap-x-7 gap-y-3">
+              <li v-for="(item, i) in stack.items" :key="item.name" class="tech flex items-center gap-2 text-lg" :style="{ '--i': i }">
                 <Icon
                   :name="item.icon"
                   :size="item.size ?? 20"

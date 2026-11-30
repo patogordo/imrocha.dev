@@ -1,3 +1,10 @@
+<script lang="ts" setup>
+const { t } = useI18n();
+
+// Word by word on load. Only plain spaces split: the non-breaking ones keep their words together.
+const words = computed(() => t("hero.title").split(" "));
+</script>
+
 <template>
   <section class="hero overflow-hidden">
     <div
@@ -5,10 +12,10 @@
     >
       <div class="relative z-10 lg:col-start-1 lg:col-span-7 lg:row-start-1 pt-10 lg:pt-20 lg:pb-16">
         <h1 class="text-[2.375rem] sm:text-6xl xl:text-[4rem] leading-[1.04] tracking-[-0.035em]">
-          {{ $t("hero.title") }}
+          <template v-for="(word, i) in words" :key="i"><span class="enter inline-block" :style="{ '--i': i }">{{ word }}</span>{{ " " }}</template>
         </h1>
-        <p class="mt-6 max-w-[34rem] text-lg lg:text-xl leading-relaxed">{{ $t("hero.text") }}</p>
-        <div class="flex flex-wrap gap-3 mt-8">
+        <p class="enter mt-6 max-w-[34rem] text-lg lg:text-xl leading-relaxed" :style="{ '--i': 6 }">{{ $t("hero.text") }}</p>
+        <div class="enter flex flex-wrap gap-3 mt-8" :style="{ '--i': 8 }">
           <a href="#contact-me" class="btn-primary max-sm:w-full">{{ $t("header.contact") }}</a>
           <a href="#projects" class="btn-secondary max-sm:w-full">{{ $t("hero.see-projects") }}</a>
         </div>

@@ -5,7 +5,10 @@
         translate="no"
         class="text-[clamp(3.25rem,14vw,12.5rem)] leading-[0.85] tracking-[-0.05em] -ml-[0.05em]"
       >
-        Ícaro Rocha
+        <span class="sr-only">Ícaro Rocha</span>
+        <span v-reveal:letters aria-hidden="true" class="whitespace-pre">
+          <span v-for="(letter, i) in 'Ícaro Rocha'" :key="i" class="inline-block" :style="{ '--i': i }">{{ letter }}</span>
+        </span>
       </p>
       <div class="flex flex-wrap justify-between gap-x-8 mt-10 lg:mt-16">
         <p class="py-2.5">© {{ new Date().getFullYear() }} Ícaro Rocha</p>
