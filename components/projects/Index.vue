@@ -54,7 +54,7 @@ const languages = (codes: string[]) => {
 </script>
 
 <template>
-  <section id="projects" class="section bg-base-200">
+  <section id="projects" v-current class="section bg-base-200">
     <div class="wrap">
       <h2 v-reveal class="title">{{ $t("projects.title") }}</h2>
       <p class="mt-3 text-lg">{{ $t("projects.description") }}</p>

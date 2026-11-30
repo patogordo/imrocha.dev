@@ -30,7 +30,7 @@ const duration = (start: string, end = new Date().toISOString().slice(0, 7)) => 
 </script>
 
 <template>
-  <section id="experience" class="section">
+  <section id="experience" v-current class="section">
     <div class="wrap grid lg:grid-cols-2 gap-x-6 gap-y-10">
       <div>
         <h2 v-reveal class="title">{{ $t("experience.title") }}</h2>

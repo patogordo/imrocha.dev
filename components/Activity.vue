@@ -56,7 +56,7 @@ watch(days, async () => {
 </script>
 
 <template>
-  <section v-if="days.length" id="activity" ref="section" class="section">
+  <section v-if="days.length" id="activity" v-current ref="section" class="section">
     <div class="wrap">
       <h2 v-reveal class="title max-w-[44rem] tabular-nums" :aria-label="title">{{ titleWith(Math.round(count)) }}</h2>
       <p class="mt-3 text-lg">{{ $t("activity.description") }}</p>

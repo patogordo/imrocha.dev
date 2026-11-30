@@ -94,7 +94,8 @@
   "footer": {
     "back-to-top": "Voltar ao topo",
     "profiles": "Perfis",
-    "pause-duck": "Pausar o pato"
+    "hurry-duck": "Apressar o pato",
+    "quack": "QUÁ!"
   },
   "blog": {
     "title": "Blog",

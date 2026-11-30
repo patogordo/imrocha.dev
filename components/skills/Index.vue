@@ -83,7 +83,7 @@ const stacks: { name: string; items: Item[] }[] = [
 </script>
 
 <template>
-  <section id="skills" class="section bg-base-200">
+  <section id="skills" v-current class="section bg-base-200">
     <div class="wrap">
       <h2 v-reveal class="title">{{ $t("skills.title") }}</h2>
 

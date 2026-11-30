@@ -9,7 +9,7 @@ const links = [
 </script>
 
 <template>
-  <section id="contact-me" class="section bg-base-200">
+  <section id="contact-me" v-current class="section bg-base-200">
     <div class="wrap grid lg:grid-cols-2 gap-x-6 gap-y-10">
       <div>
         <h2 v-reveal class="title">{{ $t("contact-me.title") }}</h2>

@@ -20,4 +20,17 @@ export default defineNuxtPlugin((nuxtApp) => {
     mounted: (el) => observer.observe(el),
     unmounted: (el) => observer.unobserve(el),
   });
+
+  // v-current marks the section that crosses the middle of the screen
+  const middle = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) target.toggleAttribute("data-current", isIntersecting);
+    },
+    { rootMargin: "-50% 0px" },
+  );
+
+  nuxtApp.vueApp.directive<HTMLElement>("current", {
+    mounted: (el) => middle.observe(el),
+    unmounted: (el) => middle.unobserve(el),
+  });
 });
