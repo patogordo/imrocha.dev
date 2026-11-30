@@ -6,8 +6,8 @@ import v from "~/config/validate";
 const { locale, setLocale } = useI18n();
 
 const languages = [
-  { code: "pt", name: "Português" },
-  { code: "en", name: "English" },
+  { code: "pt", name: "Português", flag: "circle-flags:br" },
+  { code: "en", name: "English", flag: "circle-flags:us" },
 ] as const;
 
 watch(
@@ -27,14 +27,15 @@ watch(
       v-for="language in languages"
       :key="language.code"
       type="button"
-      class="min-w-11 h-11 uppercase text-sm transition-colors hover:text-primary-500"
-      :class="locale === language.code ? 'font-semibold underline decoration-2 underline-offset-8' : 'text-muted'"
+      class="inline-flex items-center gap-2 h-11 px-2.5 uppercase text-sm transition-colors hover:text-primary-500"
+      :class="locale === language.code ? 'font-semibold' : 'text-muted'"
       :aria-label="language.name"
       :aria-pressed="locale === language.code"
       :lang="language.code"
       @click="setLocale(language.code)"
     >
-      {{ language.code }}
+      <Icon :name="language.flag" size="18" aria-hidden="true" />
+      <span :class="locale === language.code ? 'underline decoration-2 underline-offset-8' : ''">{{ language.code }}</span>
     </button>
   </div>
 </template>

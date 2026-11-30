@@ -58,7 +58,7 @@ const closeMenu = () => menu.value?.hidePopover();
         class="m-0 p-0 w-screen max-w-none h-dvh max-h-none border-0 bg-base-300 text-ink lg:!hidden"
       >
         <div class="wrap h-[4.5rem] flex items-center justify-between">
-          <SiteLangToggle class="-ml-3" />
+          <SiteLangToggle class="-ml-2.5" />
           <button
             type="button"
             class="grid place-items-center w-11 h-11 border border-ink rounded"
