@@ -34,13 +34,13 @@ const duration = (start: string, end = new Date().toISOString().slice(0, 7)) => 
     <div class="wrap grid lg:grid-cols-2 gap-x-6 gap-y-10">
       <div>
         <h2 v-reveal class="title">{{ $t("experience.title") }}</h2>
-        <i18n-t keypath="experience.education" tag="p" class="mt-6 max-w-[28rem] text-lg leading-relaxed">
+        <i18n-t keypath="experience.education" tag="p" class="mt-6 text-lg leading-relaxed">
           <template #school>
             <a
               href="https://www.cruzeirodosul.edu.br/a-cruzeiro-do-sul"
               target="_blank"
               rel="noopener noreferrer"
-              class="link"
+              class="link whitespace-nowrap"
               >{{ $t("experience.school") }}</a
             >
           </template>
@@ -49,8 +49,9 @@ const duration = (start: string, end = new Date().toISOString().slice(0, 7)) => 
           href="https://www.linkedin.com/in/icaromiguel/"
           target="_blank"
           rel="noopener noreferrer"
-          class="link inline-block mt-2 py-2.5 text-lg"
+          class="btn-primary !h-auto min-h-12 py-2.5 gap-2.5 mt-6 max-sm:w-full"
         >
+          <Icon name="simple-icons:linkedin" size="18" class="shrink-0" aria-hidden="true" />
           {{ $t("experience.see-more") }}
         </a>
       </div>

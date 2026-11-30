@@ -91,7 +91,7 @@ onBeforeUnmount(() => clearTimeout(calm));
           <path fill="var(--ink)" d="M50 20.500C50 13 45 8 37.500 8 28 8 23 15.500 25 24c1 4.500-2 7-7 7-5 0-9-1-13-4-1 16 6 29 23 29h6c14 0 21-10 18-21-1-3.500-3-5.500-5-7" />
           <path class="wing" d="M19 42c4 7 14 7.500 19.500 1" />
         </g>
-        <path fill="var(--primary-800)" d="M49 17.500c5 0 9.500 1.200 12.500 3-2.500 5-8 8.500-14.500 7.500 2-3 2.600-6.800 2-10.500Z" />
+        <path fill="var(--highlight)" d="M49 17.500c5 0 9.500 1.200 12.500 3-2.500 5-8 8.500-14.500 7.500 2-3 2.600-6.800 2-10.500Z" />
         <circle cx="39.500" cy="18.500" r="2.800" fill="var(--base-300)" />
       </symbol>
     </svg>
@@ -116,8 +116,8 @@ onBeforeUnmount(() => clearTimeout(calm));
           <path d="m50 38 36 12M156 34l-40 14" stroke-width="7" />
           <path fill="var(--ink)" d="M60 102c4 34 18 50 40 50s36-16 40-50Z" />
           <path stroke="none" fill="var(--error-500)" d="M80 136c4-12 36-12 40 0-5 8-12 12-20 12s-15-4-20-12Z" />
-          <path fill="var(--primary-500)" d="M50 102c10-18 28-24 50-24s40 6 50 24c-14 8-32 10-50 10s-36-2-50-10Z" />
-          <path fill="var(--primary-500)" d="M66 128c8 16 20 22 34 22s26-6 34-22c2 24-12 38-34 38s-36-14-34-38Z" />
+          <path fill="var(--highlight)" d="M50 102c10-18 28-24 50-24s40 6 50 24c-14 8-32 10-50 10s-36-2-50-10Z" />
+          <path fill="var(--highlight)" d="M66 128c8 16 20 22 34 22s26-6 34-22c2 24-12 38-34 38s-36-14-34-38Z" />
           <path d="M90 92v4M110 92v4" stroke="var(--base-300)" stroke-width="4" />
         </svg>
         <p>{{ $t("footer.quack") }}</p>
@@ -134,12 +134,10 @@ onBeforeUnmount(() => clearTimeout(calm));
   overflow: hidden;
   container-type: inline-size;
 
-  // Hides the part of the duck below the line: it floats
   .water {
     position: absolute;
     inset: auto 0 0;
     height: 1.5rem;
-    background: var(--ink);
 
     // One wave (104px) wider than the page, so it can run by one wave and start over unnoticed
     &::before {
@@ -152,10 +150,11 @@ onBeforeUnmount(() => clearTimeout(calm));
     }
   }
 
-  // Where it rests without motion
+  // Where it rests without motion. Always in front of the wave, and low enough for the body to cover it even at its lowest
   .duck {
     position: absolute;
-    bottom: 0.9rem;
+    z-index: 1;
+    bottom: 0.2rem;
     left: 0;
     width: 5rem;
     transform: translateX(70cqw);

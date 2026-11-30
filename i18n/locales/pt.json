@@ -13,7 +13,7 @@
     "contact": "Enviar mensagem"
   },
   "hero": {
-    "title": "Engenheiro de software em fintech e meios de pagamento",
+    "title": "Engenheiro de software em *fintech* e *meios de pagamento*",
     "text": "Sou o Ícaro Rocha, o Pato. Faço aplicativos para máquinas de cartão, bancos digitais e portais de venda, e desde maio de 2025 sou diretor de tecnologia da AltPay.",
     "see-projects": "Ver projetos",
     "photo-alt": "Desenho meu feito a caneta azul, com camisa social escura"
@@ -29,6 +29,10 @@
       "description": "Jogo de adivinhar bandeiras para o celular. Tem seis modos para jogar sozinho, partidas em tempo real com os amigos e um desafio diário com ranking.",
       "stack": "Nuxt, Nitro, MongoDB e WebSockets"
     },
+    "rastro": {
+      "description": "Mostra para onde vai o dinheiro de uma compra no cartão e quanto fica com o banco, a bandeira e a maquininha. Dá para antecipar, abrir um chargeback e conferir cada lançamento no razão.",
+      "stack": "Nuxt, Nitro e TypeScript"
+    },
     "tonebook": {
       "description": "Manda o timbre de músicas conhecidas para a pedaleira LIVTRA NanoCore, direto do navegador. Descobri os comandos SysEx por engenharia reversa.",
       "stack": "Web MIDI"
@@ -39,17 +43,14 @@
     },
     "pontodigital": {
       "description": "Controle de ponto para equipes presenciais, remotas e híbridas. A empresa acompanha em tempo real, tira relatórios e integra por API."
-    },
-    "gbreath": {
-      "description": "Exercícios de respiração para quem medita. O código é aberto."
     }
   },
   "experience": {
     "title": "Experiência",
     "present": "hoje",
-    "education": "Curso Engenharia de Software na {school}.",
+    "education": "Engenheiro de Software pela {school}.",
     "school": "Universidade Cruzeiro do Sul",
-    "see-more": "Ver o histórico no LinkedIn",
+    "see-more": "Ver experiência e formação no LinkedIn",
     "roles": {
       "cto": "Diretor de Tecnologia",
       "engineer": "Engenheiro de Software",

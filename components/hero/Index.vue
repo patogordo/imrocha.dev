@@ -2,7 +2,19 @@
 const { t } = useI18n();
 
 // Word by word on load. Only plain spaces split: the non-breaking ones keep their words together.
-const words = computed(() => t("hero.title").split(" "));
+// What is between *asterisks* is highlighted, spaces included.
+const words = computed(() => {
+  let marked = false;
+  return t("hero.title")
+    .split(" ")
+    .map((word) => {
+      const pieces = word.split("*").map((text, i) => {
+        if (i) marked = !marked;
+        return { text, marked };
+      });
+      return { pieces: pieces.filter(({ text }) => text), joined: marked };
+    });
+});
 </script>
 
 <template>
@@ -12,7 +24,7 @@ const words = computed(() => t("hero.title").split(" "));
     >
       <div class="relative z-10 lg:col-start-1 lg:col-span-7 lg:row-start-1 pt-10 lg:pt-20 lg:pb-16">
         <h1 class="text-[2.375rem] sm:text-6xl xl:text-[4rem] leading-[1.04] tracking-[-0.035em]">
-          <template v-for="(word, i) in words" :key="i"><span class="enter inline-block" :style="{ '--i': i }">{{ word }}</span>{{ " " }}</template>
+          <template v-for="(word, i) in words" :key="i"><span class="enter inline-block" :class="{ joined: word.joined }" :style="{ '--i': i }"><component :is="piece.marked ? 'mark' : 'span'" v-for="piece in word.pieces" :key="piece.text">{{ piece.text }}</component></span>{{ " " }}</template>
         </h1>
         <p class="enter mt-6 max-w-[34rem] text-lg lg:text-xl leading-relaxed" :style="{ '--i': 6 }">{{ $t("hero.text") }}</p>
         <div class="enter flex flex-wrap gap-3 mt-8" :style="{ '--i': 8 }">
@@ -26,10 +38,10 @@ const words = computed(() => t("hero.title").split(" "));
         <NuxtImg
           src="/images/fuça.png"
           :alt="$t('hero.photo-alt')"
-          width="512"
-          height="512"
+          width="640"
+          height="640"
           format="webp"
-          quality="85"
+          quality="90"
           fetchpriority="high"
           class="portrait w-full max-w-[22rem] sm:max-w-[36rem] lg:max-w-none select-none"
         />
@@ -44,6 +56,36 @@ const words = computed(() => t("hero.title").split(" "));
   filter: brightness(1.07) contrast(1.08);
   mix-blend-mode: multiply;
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+// The highlighter passes after the words arrive
+mark {
+  color: inherit;
+  background: linear-gradient(var(--highlight), var(--highlight)) 0 84% / 100% 32% no-repeat;
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: highlight 0.3s ease-out calc(0.4s + var(--i) * 0.18s) backwards;
+  }
+}
+
+// Over the space to the next word. Not a <mark> around the space: that breaks the balanced lines
+.joined mark {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -0.25em 0 100%;
+    background: inherit;
+    animation: inherit;
+  }
+}
+
+@keyframes highlight {
+  from {
+    background-size: 0 32%;
+  }
 }
 
 // On load the pen "draws" it from the top left, once

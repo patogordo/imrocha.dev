@@ -30,7 +30,8 @@ const onLogo = (event: MouseEvent) => {
         @click.capture="onLogo"
         class="logo flex items-center gap-3 min-h-11 text-lg font-medium"
       >
-        <SiteLogo />
+        <!-- The accent is above the letters: this centers the letters with the name, not the whole drawing -->
+        <SiteLogo class="-translate-y-1.5" />
         <span translate="no">Ícaro Rocha</span>
       </nuxt-link>
 

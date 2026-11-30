@@ -13,7 +13,7 @@
     "contact": "Send a message"
   },
   "hero": {
-    "title": "Software engineer in fintech and payments",
+    "title": "Software engineer in *fintech* and *payments*",
     "text": "I'm Ícaro Rocha, also known as Pato (Duck). I build apps for card terminals, digital banks and sales portals, and I've been Technology Director at AltPay, in Brazil, since May 2025.",
     "see-projects": "See projects",
     "photo-alt": "Blue ballpoint pen drawing of me wearing a dark button-up shirt"
@@ -29,6 +29,10 @@
       "description": "A flag guessing game for phones. It has six solo modes, real-time matches with friends and a daily challenge with a ranking.",
       "stack": "Nuxt, Nitro, MongoDB and WebSockets"
     },
+    "rastro": {
+      "description": "Shows where the money from a card purchase goes and how much the bank, the card network and the acquirer keep. You can take an advance, open a chargeback and check every entry in the ledger.",
+      "stack": "Nuxt, Nitro and TypeScript"
+    },
     "tonebook": {
       "description": "Sends the tones of well-known songs to the LIVTRA NanoCore pedal, straight from the browser. I reverse engineered its SysEx commands.",
       "stack": "Web MIDI"
@@ -39,17 +43,14 @@
     },
     "pontodigital": {
       "description": "Time tracking for on-site, remote and hybrid teams. Companies follow it in real time, get reports and integrate through an API."
-    },
-    "gbreath": {
-      "description": "Breathing exercises for people who meditate. Open source."
     }
   },
   "experience": {
     "title": "Experience",
     "present": "today",
-    "education": "I'm studying Software Engineering at {school}.",
+    "education": "Software Engineer from {school}.",
     "school": "Universidade Cruzeiro do Sul",
-    "see-more": "See the full history on LinkedIn",
+    "see-more": "See experience and education on LinkedIn",
     "roles": {
       "cto": "Technology Director",
       "engineer": "Software Engineer",

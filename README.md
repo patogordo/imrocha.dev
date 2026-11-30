@@ -1,75 +1,44 @@
-# Nuxt 3 Minimal Starter
+# imrocha.dev
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+[![Ícaro Rocha, engenheiro de software em fintech e meios de pagamento](public/og/pt.jpg)](https://imrocha.dev)
 
-## Setup
+Meu portfólio e blog, em português e inglês: [imrocha.dev](https://imrocha.dev).
 
-Make sure to install the dependencies:
+O desenho parte do retrato a caneta: o fundo é o papel dele, o azul é o da caneta e o amarelo é marca-texto.
+Tem um pato nadando no rodapé. Não clique demais nele.
+
+## Como rodar
+
+Precisa do Node 22.5 ou mais novo, porque o blog usa o SQLite do próprio Node.
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
 yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
+cp .env.example .env
 yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+`yarn build` gera a versão de produção e `node --env-file=.env .output/server/index.mjs` sobe ela.
 
-Build the application for production:
+## Variáveis
 
-```bash
-# npm
-npm run build
+| Variável | Para quê |
+| --- | --- |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | Enviar o formulário de contato. Sem elas, ele mostra erro. |
+| `GITLAB_TOKEN` | Opcional, só com o escopo `read_user`. Conta também as contribuições privadas do GitLab. Sem ele, vale o calendário público. |
 
-# pnpm
-pnpm run build
+## Onde fica cada coisa
 
-# yarn
-yarn build
+| Para mudar | Arquivo |
+| --- | --- |
+| Textos | `i18n/locales/pt.json` e `en.json`, sempre com as mesmas chaves |
+| Destaque em amarelo no título | O trecho entre `*asteriscos*` em `hero.title` |
+| Projetos | `components/projects/Index.vue` e a imagem (1600 × 900) em `public/images` |
+| Tecnologias | `components/skills/Index.vue` e os ícones próprios em `assets/icons` |
+| Posts | `content/blog`, em Markdown |
+| Cores | `assets/scss/variables.scss` |
+| Animações | `assets/scss/motion.scss` |
+| Pato | `components/site/Pond.vue` |
+| Contribuições (GitHub e GitLab) | `server/api/activity.get.ts` |
+| SEO e imagem de compartilhamento | `server/plugins/seo.ts` e `public/og` |
 
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Feito com Nuxt 4, Nuxt Content, Tailwind e Sass. Todas as animações respeitam a opção "reduzir movimento" do sistema.

@@ -7,7 +7,23 @@ const projects = [
     name: "Flaggle Versus",
     image: "/images/flaggleversus-preview.jpg",
     languages: ["pt", "en", "es"],
-    url: "https://flaggle-versus.vercel.app",
+    url: "https://flaggle.me",
+    stack: true,
+  },
+  {
+    id: "rastro",
+    name: "Rastro",
+    image: "/images/rastro-preview.jpg",
+    languages: ["pt"],
+    url: "https://rastro.imrocha.dev",
+    stack: true,
+  },
+  {
+    id: "easyfinance",
+    name: "Easy Finance",
+    image: "/images/easyfinance-preview.jpg",
+    languages: ["pt"],
+    url: "https://easyfinance-app.vercel.app",
     stack: true,
   },
   {
@@ -20,27 +36,11 @@ const projects = [
     stack: true,
   },
   {
-    id: "easyfinance",
-    name: "Easy Finance",
-    image: "/images/easyfinance-preview.jpg",
-    languages: ["pt"],
-    url: "https://easyfinance-app.vercel.app",
-    stack: true,
-  },
-  {
     id: "pontodigital",
     name: "PontoDigital",
     image: "/images/pontodigital-preview.png",
     languages: ["pt"],
     url: "https://pontodigital.me",
-  },
-  {
-    id: "gbreath",
-    name: "GBreath",
-    image: "/images/gbreath-preview.png",
-    languages: ["en", "pt"],
-    source: "https://github.com/gbreath",
-    url: "https://beta-gbreath.netlify.app",
   },
   // Hidden for now: RocketLaunches (https://rocketlaunches.app, source https://github.com/rocket-launches)
 ];

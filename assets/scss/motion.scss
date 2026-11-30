@@ -2,20 +2,17 @@
 $out: cubic-bezier(0.2, 0.7, 0.2, 1);
 $spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-// A section heading gets a pen stroke under it: two waves of 52px. It runs while its section is the one
-// being read or used, and stops where it is
+// A section heading gets a pen stroke under it, a 52px wave (the color is --primary-500). It runs while its
+// section is the one being read or used, and stops where it is
 h2.title::after {
   content: "";
   display: block;
-  width: 104px;
+  width: 130px;
   height: 12px;
   margin-top: 0.5rem;
-  background: var(--primary-500);
-  mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 12'%3E%3Cpath d='M-26 6C-17.300 11-8.700 11 0 6S17.300 1 26 6 43.300 11 52 6 69.300 1 78 6' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 52px 12px repeat-x,
-    linear-gradient(90deg, transparent, #000 5px, #000 calc(100% - 5px), transparent);
-  mask-composite: intersect;
-  animation: wave 1.3s linear infinite paused;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='12'%3E%3Cpath d='M-26 6C-17.300 11-8.700 11 0 6S17.300 1 26 6 43.300 11 52 6 69.300 1 78 6' fill='none' stroke='%231f45c9' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 52px 12px repeat-x;
+  mask: linear-gradient(90deg, transparent, #000 25%, #000 70%, transparent);
+  animation: pen-wave 1.3s linear infinite paused;
 }
 
 :is([data-current], :focus-within) > .wrap h2.title::after,
@@ -23,11 +20,9 @@ h2.title:hover::after {
   animation-play-state: running;
 }
 
-@keyframes wave {
+@keyframes pen-wave {
   to {
-    mask-position:
-      -52px 0,
-      0 0;
+    background-position: -52px 0;
   }
 }
 
