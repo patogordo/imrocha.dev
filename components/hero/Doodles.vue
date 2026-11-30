@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 // Each click on the portrait scribbles one more thing on it. Left alone, it is clean again after a while.
 // Coordinates are the ones of the picture, 1256 wide.
-const DOODLES = 4;
+const DOODLES = 3;
 const CLEAN_AFTER = 7000;
 
 const drawn = ref(0);
@@ -33,13 +33,6 @@ onBeforeUnmount(() => clearTimeout(timer));
         <path class="ink" fill="var(--highlight)" stroke="none" d="M432 190 400 44l116 62L632 12l118 94 126-58-30 148c-130-46-288-46-414-6Z" />
         <path class="line" pathLength="1" d="M432 190 400 44l116 62L632 12l118 94 126-58-30 148c-130-46-288-46-414-6Z" />
         <path class="line" pathLength="1" d="M426 158c132-42 296-42 428 4" />
-      </g>
-      <g v-if="drawn > 3" key="beak">
-        <path class="ink" fill="var(--highlight)" stroke="none" d="M522 684c20 62 54 84 93 84s73-22 93-84c-60 24-126 24-186 0Z" />
-        <path class="ink" fill="var(--highlight)" stroke="none" d="M470 664c34-74 88-102 145-102s111 28 145 102c-44 36-92 48-145 48s-101-12-145-48Z" />
-        <path class="line" pathLength="1" d="M470 664c34-74 88-102 145-102s111 28 145 102c-44 36-92 48-145 48s-101-12-145-48Z" />
-        <path class="line" pathLength="1" d="M522 696c20 54 54 72 93 72s73-18 93-72" />
-        <path class="line" pathLength="1" d="M588 600v16M642 600v16" />
       </g>
     </TransitionGroup>
   </svg>
