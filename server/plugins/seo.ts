@@ -35,7 +35,7 @@ const TEXT = {
     jobTitle: "Engenheiro de Software",
     blogTitle: "Blog · Ícaro Rocha",
     blogDescription:
-      "Escrevo aqui sobre o que aprendo nos meus projetos e no trabalho, quase sempre sobre back-end, Nuxt e Nitro.",
+      "O que aprendo nos meus projetos e no trabalho, quase sempre sobre back-end, Nuxt e Nitro.",
     imageAlt: "Ícaro Rocha, Engenheiro de Software",
   },
   en: {
@@ -45,7 +45,7 @@ const TEXT = {
     jobTitle: "Software Engineer",
     blogTitle: "Blog · Ícaro Rocha",
     blogDescription:
-      "Notes on what I learn building my projects and at work, mostly about back end, Nuxt and Nitro.",
+      "What I learn in my projects and at work, mostly about back end, Nuxt and Nitro.",
     imageAlt: "Ícaro Rocha, Software Engineer",
   },
 };

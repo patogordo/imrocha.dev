@@ -5,7 +5,7 @@ defineProps<{ tag: string }>();
 <template>
   <nuxt-link
     :to="`/blog/tags/${encodeURIComponent(tag)}`"
-    class="inline-block px-2 py-0.5 text-xs bg-base-200 border border-base-100 rounded-md transition-colors hover:border-primary-500 hover:!text-primary-400"
+    class="inline-block py-2.5 text-sm text-muted transition-colors hover:text-primary-500"
   >
     #{{ tag }}
   </nuxt-link>

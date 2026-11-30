@@ -1,130 +1,55 @@
 {
-  "about": {
-    "who-am-i": {
-      "description": {
-        "a-k-a": "a.k.a",
-        "my-name-is": "My name is",
-        "text": "I am a Software Engineer currently working in fintech and payments in Brazil, building and maintaining apps for card terminals, digital banking, sales portals and other software for the industry."
-      },
-      "title": "Who am I?"
-    },
-    "knowledge-and-experience": {
-      "title": "Knowledge and Experience",
-      "description": {
-        "education-and-experience-intro": "I'm graduating in Software Engineering at",
-        "education-and-experience-details": "and today I work as Technology Director at AltPay, in fintech and payments. Day to day I use JavaScript/TypeScript with NestJS, Nitro, Vue, Nuxt, React and Next.js, databases like PostgreSQL, MySQL and MongoDB, and I build native Android apps for card terminals with Kotlin and Jetpack Compose."
-      }
-    }
-  },
   "header": {
-    "about": "About",
-    "contact-me": "Contact me",
+    "skip": "Skip to content",
+    "home": "Ícaro Rocha, home",
+    "nav": "Main",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
     "projects": "Projects",
-    "blog": "Blog"
+    "experience": "Experience",
+    "skills": "Tech",
+    "blog": "Blog",
+    "contact": "Send a message"
   },
-  "profile": {
-    "hello-i-am": {
-      "title": "Hello, I'm"
-    },
-    "details": "a Software Engineer in fintech and payments. I turn challenges into efficient technical solutions, always innovating and learning along the way.",
-    "contact-me": "Contact me",
+  "hero": {
+    "title": "Software engineer in fintech and payments",
+    "text": "I'm Ícaro Rocha, also known as Pato (Duck). I build apps for card terminals, digital banks and sales portals, and I've been Technology Director at AltPay, in Brazil, since May 2025.",
+    "see-projects": "See projects",
     "photo-alt": "Blue ballpoint pen drawing of me wearing a dark button-up shirt"
   },
   "projects": {
-    "title": "My projects",
-    "description": "Here is the list of the projects that I'm much satisfied with the results, some of them I made to learn something new and other ones I made to get earning form it.",
-    "icons-alt": "{project_name} icon",
-    "preview-alt": "{project_name} preview",
+    "title": "Projects",
+    "description": "Some I built to learn, others to make money.",
+    "open": "Open {name}",
+    "source": "See the code",
+    "source-of": "See the {name} code",
+    "languages": "In {list}",
     "flaggleversus": {
-      "description": "Flaggle Versus is a flag guessing game made for phones. You can play solo in six modes, challenge friends in real time or compete in the daily challenge ranking. Built with Nuxt, Nitro, MongoDB and Ably."
+      "description": "A flag guessing game for phones. It has six solo modes, real-time matches with friends and a daily challenge with a ranking.",
+      "stack": "Nuxt, Nitro, MongoDB and Ably"
     },
     "tonebook": {
-      "description": "Tonebook sends the tones of well known songs to the LIVTRA NanoCore pedal straight from the browser, using Web MIDI. You can tweak every effect while playing and save the preset on the pedal, with SysEx commands I reverse engineered."
+      "description": "Sends the tones of well-known songs to the LIVTRA NanoCore pedal, straight from the browser. I reverse engineered its SysEx commands.",
+      "stack": "Web MIDI"
     },
     "easyfinance": {
-      "description": "Easy Finance is a personal finance app for Android and the web. You add budgets, costs and goals, follow the month's expected balance and import your bank statement as OFX. I built the app and the API in the same Nuxt project, with MongoDB and Capacitor."
+      "description": "Personal finance on Android and the web: budgets, goals, the month's expected balance and OFX statement import. The app and the API live in one project.",
+      "stack": "Nuxt, MongoDB and Capacitor"
     },
     "pontodigital": {
-      "description": "PontoDigital is an innovative platform for employee time tracking. It allows real-time monitoring of in-person, remote, and hybrid teams with detailed reports and customization. Offering API integration, data security, and dedicated support for businesses of all sizes."
-    },
-    "supported-languages": "Supported languages",
-    "try-it-out": "Try it out",
-    "source-code": "Source Code",
-    "rocketlaunches": {
-      "description": "RocketLaunches is the app for space enthusiasts! With it, you can know the upcoming rocket launches, explore information about missions, and see the latest news on space exploration. There are also options for developers who want to integrate this data into their projects."
+      "description": "Time tracking for on-site, remote and hybrid teams. Companies follow it in real time, get reports and integrate through an API."
     },
     "gbreath": {
-      "description": "GBreath is an open-source project designed to assist meditation practitioners with breathing techniques. With it, users can enhance their breathing skills and promote well-being. It’s an accessible and user-friendly tool, perfect for those seeking relaxation or emotional control."
+      "description": "Breathing exercises for people who meditate. Open source."
     }
-  },
-  "contact-me": {
-    "title": "Contact Me",
-    "description": "Interessed in one of my projects, profile or skills? Let me know",
-    "form": {
-      "email": {
-        "label": "Email",
-        "placeholder": "Your email"
-      },
-      "name": {
-        "label": "Name",
-        "placeholder": "Your name"
-      },
-      "subject": {
-        "label": "Subject",
-        "placeholder": "Contact subject"
-      },
-      "message": {
-        "label": "Message",
-        "placeholder": "Your message"
-      },
-      "submit-text": "Send message",
-      "submiting-text": "Sending message...",
-      "error": {
-        "title": "Error sending your contact",
-        "error": "Error",
-        "unknown-error": "Unknown error!"
-      },
-      "success": {
-        "title": "Contact has been successfully sent",
-        "description": "Thank you for your contact! Soon you will receive a reply in your email."
-      }
-    },
-    "prefer-another-contact-method": "Prefer contacting me using another method?"
-  },
-  "skills": {
-    "title": "My Skills",
-    "description": "Here you'll find some of the technologies I use in my day-to-day work as a developer",
-    "backend": {
-      "title": "Back End"
-    },
-    "frontend": {
-      "title": "Front End"
-    },
-    "mobile": {
-      "title": "Mobile"
-    },
-    "payments": {
-      "title": "Fintech & Payments"
-    },
-    "miscellaneous": {
-      "title": "Miscellaneous"
-    }
-  },
-  "github-activity": {
-    "title": "GitHub activity",
-    "description": "{total} contributions in the last year, between work and side projects",
-    "tooltip": "No contributions on {date} | 1 contribution on {date} | {count} contributions on {date}",
-    "see-profile": "See my GitHub profile",
-    "less": "Less",
-    "more": "More"
-  },
-  "footer": {
-    "back-to-top": "Back to top"
   },
   "experience": {
     "title": "Experience",
-    "present": "present",
-    "see-more": "See more on LinkedIn",
+    "present": "today",
+    "education": "I'm studying Software Engineering at {school}.",
+    "school": "Universidade Cruzeiro do Sul",
+    "see-more": "See the full history on LinkedIn",
     "roles": {
       "cto": "Technology Director",
       "engineer": "Software Engineer",
@@ -132,9 +57,44 @@
       "intern": "Software Developer Intern"
     }
   },
+  "skills": {
+    "title": "Everyday tech",
+    "backend": "Back end",
+    "frontend": "Front end",
+    "mobile": "Mobile",
+    "payments": "Payments",
+    "miscellaneous": "Infra and testing"
+  },
+  "activity": {
+    "title": "{total} contributions on {sources} in the last year",
+    "description": "Work and side projects together.",
+    "tooltip": "No contributions on {date} | 1 contribution on {date} | {count} contributions on {date}",
+    "see-profile": "See my {name} profile",
+    "less": "Less",
+    "more": "More"
+  },
+  "contact-me": {
+    "title": "Get in touch",
+    "description": "Write here or straight to my email.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send a message",
+      "submitting": "Sending…",
+      "error": "Your message was not sent. Try again or write to {email}.",
+      "success": "Message sent. The reply goes to your email.",
+      "required": "Fill in this field.",
+      "invalid-email": "Write an email like name{'@'}example.com."
+    }
+  },
+  "footer": {
+    "back-to-top": "Back to top"
+  },
   "blog": {
     "title": "Blog",
-    "description": "Notes on what I learn building my projects and at work, mostly about back end, Nuxt and Nitro.",
+    "description": "What I learn in my projects and at work, mostly about back end, Nuxt and Nitro.",
     "empty": "No posts yet.",
     "back": "Back to the blog",
     "read-more": "Read post",
@@ -147,7 +107,7 @@
     "export-pdf": "Export PDF",
     "all-posts": "All posts",
     "tag-title": "Posts tagged",
-    "tag-count": "No posts with this tag. | 1 post, newest first. | {count} posts, newest first.",
+    "tag-count": "No posts with this tag. | 1 post. | {count} posts, newest first.",
     "open-editor": "Open the Markdown editor"
   },
   "editor": {
@@ -161,7 +121,7 @@
     "reset-confirm": "Replace the current draft with the sample? The current text will be lost.",
     "parse-error": "Could not read the frontmatter. Check the syntax between the two ---.",
     "empty": "Write something on the left to see the preview.",
-    "placeholder": "Write your post in Markdown...",
+    "placeholder": "Write your post in Markdown…",
     "voice-hint": "Pick the voice of the text. The format rules go along with all of them.",
     "unclosed-fence": "There is a code block without a closing line. Each block needs a ``` line at the end, before the next text.",
     "voices": {

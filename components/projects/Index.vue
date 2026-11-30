@@ -1,17 +1,117 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const { t, locale } = useI18n();
+
+const projects = [
+  {
+    id: "flaggleversus",
+    name: "Flaggle Versus",
+    image: "/images/flaggleversus-preview.jpg",
+    languages: ["pt", "en", "es"],
+    url: "https://flaggle-versus.vercel.app",
+    stack: true,
+  },
+  {
+    id: "tonebook",
+    name: "Tonebook",
+    image: "/images/tonebook-preview.jpg",
+    languages: ["pt"],
+    source: "https://github.com/patogordo/Tonebook",
+    url: "https://patogordo.github.io/Tonebook/",
+    stack: true,
+  },
+  {
+    id: "easyfinance",
+    name: "Easy Finance",
+    image: "/images/easyfinance-preview.jpg",
+    languages: ["pt"],
+    url: "https://easyfinance-app.vercel.app",
+    stack: true,
+  },
+  {
+    id: "pontodigital",
+    name: "PontoDigital",
+    image: "/images/pontodigital-preview.png",
+    languages: ["pt"],
+    url: "https://pontodigital.me",
+  },
+  {
+    id: "gbreath",
+    name: "GBreath",
+    image: "/images/gbreath-preview.png",
+    languages: ["en", "pt"],
+    source: "https://github.com/gbreath",
+    url: "https://beta-gbreath.netlify.app",
+  },
+  // Hidden for now: RocketLaunches (https://rocketlaunches.app, source https://github.com/rocket-launches)
+];
+
+// "Em português, inglês e espanhol" / "In Portuguese, English and Spanish"
+const languages = (codes: string[]) => {
+  const names = new Intl.DisplayNames(locale.value, { type: "language" });
+  const list = new Intl.ListFormat(locale.value, { type: "conjunction" });
+  return t("projects.languages", { list: list.format(codes.map((code) => names.of(code)!)) });
+};
+</script>
 
 <template>
-  <section id="projects" class="w-full flex flex-col items-center">
-    <h3 class="text-xl text-center mb-2 mt-12">
-      {{ $t("projects.title") }}
-    </h3>
+  <section id="projects" class="section bg-base-200">
+    <div class="wrap">
+      <h2 class="title">{{ $t("projects.title") }}</h2>
+      <p class="mt-3 text-lg">{{ $t("projects.description") }}</p>
 
-    <p class="text-lg text-center">
-      {{ $t("projects.description") }}
-    </p>
+      <ul role="list" class="grid lg:grid-cols-2 gap-x-6 gap-y-16 lg:gap-y-24 mt-12">
+        <!-- The first project takes the whole row -->
+        <li
+          v-for="(project, index) in projects"
+          :key="project.id"
+          class="group"
+          :class="index === 0 ? 'lg:col-span-2 lg:grid lg:grid-cols-12 lg:gap-x-6' : ''"
+        >
+          <a
+            :href="project.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            tabindex="-1"
+            aria-hidden="true"
+            class="block aspect-video overflow-hidden rounded bg-base-100"
+            :class="index === 0 ? 'lg:col-span-8 lg:order-2' : ''"
+          >
+            <NuxtImg
+              :src="project.image"
+              alt=""
+              width="1600"
+              height="900"
+              :sizes="index === 0 ? '100vw lg:880px' : '100vw lg:640px'"
+              format="webp"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </a>
 
-    <span class="mt-12" />
-
-    <ProjectsCarousel />
+          <div :class="index === 0 ? 'lg:col-span-4 max-lg:mt-6' : 'mt-6'">
+            <h3 class="text-[1.375rem] lg:text-[1.75rem] tracking-[-0.02em]" translate="no">{{ project.name }}</h3>
+            <p class="mt-3 max-w-[38rem] leading-relaxed">{{ $t(`projects.${project.id}.description`) }}</p>
+            <p class="mt-3 text-sm text-muted">
+              <template v-if="project.stack">{{ $t(`projects.${project.id}.stack`) }}. </template>{{ languages(project.languages) }}.
+            </p>
+            <p class="flex flex-wrap gap-x-8 mt-3">
+              <a :href="project.url" target="_blank" rel="noopener noreferrer" class="link py-2.5 font-medium">
+                {{ $t("projects.open", { name: project.name }) }}
+              </a>
+              <a
+                v-if="project.source"
+                :href="project.source"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="$t('projects.source-of', { name: project.name })"
+                class="link py-2.5"
+              >
+                {{ $t("projects.source") }}
+              </a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>

@@ -23,37 +23,25 @@ const formatDate = (date?: string) =>
 </script>
 
 <template>
-  <ul class="w-full flex flex-col gap-6">
-    <li v-for="post in posts" :key="post.path">
-      <!-- Whole card is clickable through the title link; tags stay separate links on top -->
-      <article
-        class="group relative p-5 bg-base-200 border-2 border-base-100 rounded-lg transition-colors hover:border-primary-500"
-      >
-        <p class="text-sm transition-colors group-hover:!text-secondary-400">
-          <time
-            :datetime="post.date"
-            class="transition-colors group-hover:!text-secondary-400"
-            >{{ formatDate(post.date) }}</time
-          >
-          <template v-if="locale !== 'pt'">
-            · {{ $t("blog.written-in-pt") }}
-          </template>
-        </p>
-        <h3 class="mt-1">
-          <nuxt-link
-            :to="post.path"
-            class="!text-white group-hover:!text-primary-400 after:absolute after:inset-0"
-          >
-            {{ post.title }}
-          </nuxt-link>
-        </h3>
-        <p class="mt-2">{{ post.description }}</p>
-        <ul v-if="post.tags?.length" class="flex flex-wrap gap-2 mt-4">
-          <li v-for="tag in post.tags" :key="tag">
-            <BlogTag :tag="tag" class="relative z-10 bg-base-300" />
-          </li>
+  <ul role="list">
+    <li
+      v-for="post in posts"
+      :key="post.path"
+      class="grid lg:grid-cols-[14rem_1fr] gap-x-6 gap-y-2 py-8 border-t border-base-100"
+    >
+      <p class="text-muted lg:pt-1.5">
+        <time :datetime="post.date">{{ formatDate(post.date) }}</time>
+        <span v-if="locale !== 'pt'" class="block">{{ $t("blog.written-in-pt") }}</span>
+      </p>
+      <div>
+        <h2 class="text-2xl lg:text-[1.75rem] tracking-[-0.02em]">
+          <nuxt-link :to="post.path" class="transition-colors hover:text-primary-500">{{ post.title }}</nuxt-link>
+        </h2>
+        <p class="mt-2 max-w-[42rem] text-lg leading-relaxed">{{ post.description }}</p>
+        <ul v-if="post.tags?.length" role="list" class="flex flex-wrap gap-x-5 mt-2">
+          <li v-for="tag in post.tags" :key="tag"><BlogTag :tag="tag" /></li>
         </ul>
-      </article>
+      </div>
     </li>
   </ul>
 </template>

@@ -1,0 +1,70 @@
+// Light paper on top of content.scss, which was written for the dark theme.
+.prose-content {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  th {
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-medium;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    @apply border-b-0 pb-0 mt-16;
+  }
+
+  strong,
+  th {
+    @apply font-semibold;
+  }
+
+  blockquote p {
+    color: var(--muted);
+  }
+
+  // Code keeps One Dark Pro, so text without a token color has to be light
+  pre,
+  .code-block-header {
+    color: #abb2bf;
+  }
+
+  .code-block {
+    @apply border-0 rounded;
+  }
+
+  .code-block-header {
+    @apply border-0;
+    background: #21252b;
+  }
+
+  .code-block-copy:hover {
+    background: #3a3f4b;
+  }
+
+  // Callout: a tinted block, no colored bar on the side
+  .callout {
+    @apply px-6 py-5 rounded border-l-0;
+    background: var(--base-200);
+
+    .callout-title {
+      @apply font-semibold;
+    }
+  }
+
+  .table-wrapper {
+    @apply rounded;
+  }
+
+  img {
+    @apply rounded;
+  }
+}

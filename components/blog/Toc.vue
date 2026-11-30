@@ -51,15 +51,15 @@ useEventListener("scroll", updateActive, { passive: true });
       class="absolute right-full top-0 pr-3 opacity-0 translate-x-1 pointer-events-none transition duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-x-0 group-focus-within:pointer-events-auto"
     >
       <ul
-        class="w-64 max-h-[calc(100vh-10rem)] overflow-y-auto p-2 bg-base-200 border border-base-100 rounded-lg shadow-xl shadow-black/30"
+        class="w-64 max-h-[calc(100vh-10rem)] overflow-y-auto p-2 bg-base-300 border border-base-100 rounded"
       >
         <li v-for="item in items" :key="item.id">
           <a
             :href="`#${item.id}`"
-            class="block truncate rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-base-100"
+            class="block truncate rounded px-3 py-1.5 text-sm transition-colors hover:bg-base-200"
             :class="[
               item.child ? 'pl-6' : '',
-              active === item.id ? '!text-primary-400' : 'hover:!text-white',
+              active === item.id ? 'text-primary-500 font-medium' : '',
             ]"
             :title="item.text"
           >

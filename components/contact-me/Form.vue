@@ -2,9 +2,17 @@
 import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import v from "~/config/validate";
-import { Field, ErrorMessage } from "vee-validate";
+import { Field } from "vee-validate";
+import { appConfig } from "~/config/app";
 
-const { locale } = useI18n();
+const { t, locale } = useI18n();
+
+const fields = [
+  { name: "name", as: "input", type: "text", autocomplete: "name", wide: false },
+  { name: "email", as: "input", type: "email", autocomplete: "email", wide: false },
+  { name: "subject", as: "input", type: "text", autocomplete: "off", wide: true },
+  { name: "message", as: "textarea", type: undefined, autocomplete: "off", wide: true },
+] as const;
 
 const contactMeFormSchema = toTypedSchema(
   v.object({
@@ -28,15 +36,17 @@ const contactMeForm = useForm({
   initialValues: contactMeFormInitialValues,
 });
 
-const onSubmit = contactMeForm.handleSubmit(async () => {
-  await handleSaveContact();
-});
+const onSubmit = contactMeForm.handleSubmit(
+  async () => {
+    await handleSaveContact();
+  },
+  ({ errors }) => {
+    const first = fields.find((field) => errors[field.name]);
+    if (first) document.getElementById(first.name)?.focus();
+  },
+);
 
-const {
-  status: contactMeStatus,
-  error: contactMeError,
-  execute: handleSaveContact,
-} = useAsyncData(
+const { status: contactMeStatus, execute: handleSaveContact } = useAsyncData(
   "contactMe",
   async () => {
     await $fetch("/api/contacts", {
@@ -56,6 +66,12 @@ const {
   { immediate: false }
 );
 
+// The two common mistakes say how to fix them; anything else keeps the schema message
+const errorText = (name: (typeof fields)[number]["name"], message: string) => {
+  if (!contactMeForm.values[name]) return t("contact-me.form.required");
+  return name === "email" ? t("contact-me.form.invalid-email") : message;
+};
+
 // Change the touched form fields depending on locale
 watch(locale, () => {
   Object.keys(contactMeForm.values).forEach((field) => {
@@ -67,161 +83,48 @@ watch(locale, () => {
 </script>
 
 <template>
-  <form
-    @submit="onSubmit"
-    class="grid grid-cols-2 place-items-start justify-items-stretch gap-6 w-full max-sm:flex max-sm:flex-col max-sm:items-center max-sm:justify-stretch"
-  >
-    <Field v-slot="{ componentField }" name="email">
-      <div
-        class="flex flex-col items-start justify-center gap-2 w-full"
-        v-auto-animate
-      >
-        <label for="email" class="w-full"
-          >{{ $t("contact-me.form.email.label") }} *</label
-        >
-        <input
-          id="email"
-          class="w-full py-2 px-4 rounded-lg bg-base-200 border-2 border-base-100"
-          type="email"
-          :placeholder="$t('contact-me.form.email.placeholder')"
-          v-bind="componentField"
-          v-model="componentField.modelValue"
+  <form class="grid sm:grid-cols-2 gap-x-6 gap-y-5" novalidate @submit="onSubmit">
+    <Field v-for="field in fields" :key="field.name" v-slot="{ field: input, errorMessage }" :name="field.name">
+      <div :class="field.wide ? 'sm:col-span-2' : ''">
+        <label :for="field.name" class="block mb-2 text-sm font-medium">{{ $t(`contact-me.form.${field.name}`) }}</label>
+        <component
+          :is="field.as"
+          :id="field.name"
+          v-bind="input"
+          :type="field.type"
+          :autocomplete="field.autocomplete"
           required
+          :aria-invalid="errorMessage ? true : undefined"
+          :aria-describedby="errorMessage ? `${field.name}-error` : undefined"
           :disabled="contactMeStatus === 'pending'"
+          class="field"
         />
-        <ErrorMessage name="email" class="text-error-500" />
+        <p v-if="errorMessage" :id="`${field.name}-error`" class="mt-2 text-sm text-error-500">{{ errorText(field.name, errorMessage) }}</p>
       </div>
     </Field>
 
-    <Field v-slot="{ componentField }" name="name">
-      <div
-        class="flex flex-col items-start justify-center gap-2 w-full"
-        v-auto-animate
-      >
-        <label for="name" class="w-full">
-          {{ $t("contact-me.form.name.label") }} *</label
-        >
-        <input
-          id="name"
-          class="w-full py-2 px-4 rounded-lg bg-base-200 border-2 border-base-100"
-          type="text"
-          :placeholder="$t('contact-me.form.name.placeholder')"
-          v-bind="componentField"
-          v-model="componentField.modelValue"
-          required
-          :disabled="contactMeStatus === 'pending'"
-        />
-        <ErrorMessage name="name" class="text-error-500" />
-      </div>
-    </Field>
-
-    <Field v-slot="{ componentField }" name="subject">
-      <div
-        class="flex flex-col items-start justify-center gap-2 w-full col-span-2"
-        v-auto-animate
-      >
-        <label for="subject" class="w-full"
-          >{{ $t("contact-me.form.subject.label") }} *</label
-        >
-        <input
-          id="subject"
-          class="w-full py-2 px-4 rounded-lg bg-base-200 border-2 border-base-100"
-          type="text"
-          :placeholder="$t('contact-me.form.subject.placeholder')"
-          v-bind="componentField"
-          v-model="componentField.modelValue"
-          required
-          :disabled="contactMeStatus === 'pending'"
-        />
-        <ErrorMessage name="subject" class="text-error-500" />
-      </div>
-    </Field>
-
-    <Field v-slot="{ componentField }" name="message">
-      <div
-        class="flex flex-col items-start justify-center gap-2 w-full col-span-2"
-        v-auto-animate
-      >
-        <label for="message" class="w-full"
-          >{{ $t("contact-me.form.message.label") }} *</label
-        >
-        <textarea
-          id="message"
-          class="w-full py-2 px-4 rounded-lg bg-base-200 border-2 border-base-100 resize-y min-h-36"
-          type="text"
-          :placeholder="$t('contact-me.form.message.placeholder')"
-          v-bind="componentField"
-          v-model="componentField.modelValue"
-          required
-          :disabled="contactMeStatus === 'pending'"
-        />
-        <ErrorMessage name="message" class="text-error-500" />
-      </div>
-    </Field>
-
-    <div
-      v-if="contactMeStatus === 'error'"
-      class="bg-red-400/30 rounded-lg w-full p-6 col-span-2"
-    >
-      <div class="flex flex-row items-center justify-start gap-2 mb-2">
-        <Icon name="tabler:info-triangle-filled" class="bg-white" size="24" />
-        <span class="font-medium text-white text-lg">{{
-          $t("contact-me.form.error.title")
-        }}</span>
-      </div>
-
-      <span class="text-gray-200"
-        >{{ $t("contact-me.form.error.error") }}:
-        {{
-          (contactMeError?.data as Error)?.message ||
-          contactMeError?.message ||
-          $t("contact-me.form.error.unknown-error")
-        }}</span
-      >
+    <div class="sm:col-span-2">
+      <button type="submit" class="btn-primary max-sm:w-full" :disabled="contactMeStatus === 'pending'">
+        {{ $t(contactMeStatus === "pending" ? "contact-me.form.submitting" : "contact-me.form.submit") }}
+      </button>
+      <p role="status" class="mt-4 empty:hidden" :class="contactMeStatus === 'error' ? 'text-error-500' : ''">
+        <template v-if="contactMeStatus === 'success'">{{ $t("contact-me.form.success") }}</template>
+        <template v-else-if="contactMeStatus === 'error'">{{ $t("contact-me.form.error", { email: appConfig.contactMailAddress }) }}</template>
+      </p>
     </div>
-
-    <div
-      v-if="contactMeStatus === 'success'"
-      class="bg-emerald-400/30 rounded-lg w-full p-6 col-span-2"
-    >
-      <div class="flex flex-row items-center justify-start gap-2 mb-2">
-        <Icon name="tabler:circle-check" class="bg-white" size="24" />
-        <span class="font-medium text-white text-lg">{{
-          $t("contact-me.form.success.title")
-        }}</span>
-      </div>
-
-      <span class="text-gray-200">{{
-        $t("contact-me.form.success.description")
-      }}</span>
-    </div>
-
-    <span />
-
-    <button
-      type="submit"
-      class="px-4 py-3 bg-primary-500 text-black font-bold rounded-lg flex items-center justify-center gap-2 max-sm:w-full"
-      :disabled="contactMeStatus === 'pending'"
-    >
-      {{
-        contactMeStatus === "pending"
-          ? $t("contact-me.form.submiting-text")
-          : $t("contact-me.form.submit-text")
-      }}
-
-      <Icon
-        v-if="contactMeStatus === 'pending'"
-        name="line-md:loading-loop"
-        size="24"
-        class="text-black"
-      />
-      <Icon name="tabler:mail-forward" size="24" class="text-black" v-else />
-    </button>
   </form>
 </template>
 
-<style scoped>
-*:disabled {
-  filter: grayscale(0.4);
+<style lang="scss" scoped>
+.field {
+  @apply w-full h-12 px-4 rounded border border-muted bg-base-300 transition-colors hover:border-ink;
+
+  &[aria-invalid] {
+    @apply border-error-500;
+  }
+}
+
+textarea.field {
+  @apply block h-auto min-h-40 py-3 resize-y;
 }
 </style>

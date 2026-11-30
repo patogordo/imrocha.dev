@@ -98,25 +98,25 @@ const resetToSample = () => {
 <template>
   <!-- Wider than the rest of the site: breaks out of the layout padding -->
   <section
-    class="editor relative left-1/2 -translate-x-1/2 w-[calc(100vw-4rem)] max-w-[1600px]"
+    class="editor relative left-1/2 -translate-x-1/2 w-[calc(100vw-2*var(--gut))] max-w-[1600px] py-10"
   >
     <div class="print:hidden">
       <div>
         <nuxt-link
           to="/blog"
-          class="inline-flex items-center gap-1 text-sm font-semibold hover:!text-primary-400"
+          class="link inline-flex items-center gap-1 py-2.5"
         >
           <Icon name="tabler:arrow-left" size="16" />
           {{ $t("blog.back") }}
         </nuxt-link>
-        <h2 class="mt-4 mb-1">{{ $t("editor.title") }}</h2>
+        <h1 class="title mt-4 mb-3">{{ $t("editor.title") }}</h1>
         <p>{{ $t("editor.description") }}</p>
       </div>
 
       <div class="flex flex-wrap gap-2 mt-4">
         <button
           type="button"
-          class="editor-action"
+          class="action"
           @click="markdownClipboard.copy(source)"
         >
           <Icon
@@ -132,7 +132,7 @@ const resetToSample = () => {
           }}
         </button>
         <Menu as="div" class="relative">
-          <MenuButton class="editor-action !border-primary-700">
+          <MenuButton class="action">
             <Icon
               :name="aiClipboard.copied.value ? 'tabler:check' : 'tabler:sparkles'"
               size="18"
@@ -141,17 +141,17 @@ const resetToSample = () => {
             <Icon name="tabler:chevron-down" size="16" />
           </MenuButton>
           <MenuItems
-            class="absolute z-40 mt-2 w-80 max-w-[calc(100vw-4rem)] p-2 bg-base-200 border border-base-100 rounded-lg shadow-xl shadow-black/30 focus:outline-none left-0"
+            class="absolute z-40 mt-2 w-80 max-w-[calc(100vw-4rem)] p-2 bg-base-300 border border-ink rounded focus:outline-none left-0"
           >
             <p class="px-3 pt-1 pb-2 text-xs">{{ $t("editor.voice-hint") }}</p>
             <MenuItem v-for="voice in voices" :key="voice.id" v-slot="{ active }">
               <button
                 type="button"
-                class="w-full px-3 py-2 text-left rounded-md transition-colors"
-                :class="active ? 'bg-base-100' : ''"
+                class="w-full px-3 py-2 text-left rounded transition-colors"
+                :class="active ? 'bg-base-200' : ''"
                 @click="copyInstructions(voice)"
               >
-                <span class="block text-sm font-semibold !text-white">
+                <span class="block text-sm font-semibold">
                   {{ $t(`editor.voices.${voice.id}.name`) }}
                 </span>
                 <span class="block text-xs mt-0.5">
@@ -163,13 +163,13 @@ const resetToSample = () => {
         </Menu>
         <button
           type="button"
-          class="editor-action"
+          class="action"
           @click="exportPdf(parsed?.data?.title ? String(parsed.data.title) : undefined)"
         >
           <Icon name="tabler:file-type-pdf" size="18" />
           {{ $t("blog.export-pdf") }}
         </button>
-        <button type="button" class="editor-action" @click="resetToSample">
+        <button type="button" class="action" @click="resetToSample">
           <Icon name="tabler:restore" size="18" />
           {{ $t("editor.reset") }}
         </button>
@@ -183,10 +183,10 @@ const resetToSample = () => {
         type="button"
         role="tab"
         :aria-selected="tab === name"
-        class="flex-1 py-2 text-sm font-semibold rounded-lg border transition-colors"
+        class="flex-1 min-h-11 text-sm font-medium rounded border transition-colors"
         :class="
           tab === name
-            ? 'border-primary-500 bg-base-200 !text-white'
+            ? 'border-ink bg-base-200'
             : 'border-base-100'
         "
         @click="tab = name"
@@ -202,31 +202,31 @@ const resetToSample = () => {
           v-model="source"
           spellcheck="false"
           :placeholder="$t('editor.placeholder')"
-          class="editor-input w-full h-[70vh] lg:h-[calc(100vh-24rem)] p-4 text-sm leading-6 rounded-lg border border-base-100 resize-none outline-none transition-colors focus:border-primary-500"
+          class="editor-input w-full h-[70vh] lg:h-[calc(100vh-24rem)] p-4 text-sm leading-6 rounded resize-none"
         />
       </label>
 
       <div
-        class="editor-preview relative h-[70vh] lg:h-[calc(100vh-24rem)] overflow-y-auto p-6 bg-base-300 border border-base-100 rounded-lg"
+        class="editor-preview relative h-[70vh] lg:h-[calc(100vh-24rem)] overflow-y-auto p-6 border border-base-100 rounded"
         :class="tab === 'write' ? 'max-lg:hidden' : ''"
         aria-live="polite"
       >
         <p
           v-if="parseError"
-          class="mb-4 px-3 py-2 text-sm rounded-md border border-warning-500 !text-warning-400 print:hidden"
+          class="mb-4 px-3 py-2 text-sm rounded border border-warning-500 text-warning-400 print:hidden"
         >
           {{ $t("editor.parse-error") }}
         </p>
         <p
           v-if="unclosedFence"
-          class="mb-4 px-3 py-2 text-sm rounded-md border border-warning-500 !text-warning-400 print:hidden"
+          class="mb-4 px-3 py-2 text-sm rounded border border-warning-500 text-warning-400 print:hidden"
         >
           {{ $t("editor.unclosed-fence") }}
         </p>
 
         <h1
           v-if="parsed?.data?.title"
-          class="!text-3xl sm:!text-4xl !font-bold leading-tight"
+          class="title"
         >
           {{ parsed.data.title }}
         </h1>
@@ -238,7 +238,7 @@ const resetToSample = () => {
           <span
             v-for="tag in tags"
             :key="tag"
-            class="px-2 py-0.5 text-xs bg-base-200 border border-base-100 rounded-md"
+            class="text-muted"
           >
             #{{ tag }}
           </span>
@@ -258,17 +258,8 @@ const resetToSample = () => {
 </template>
 
 <style lang="scss" scoped>
-.editor-action {
-  @apply flex items-center gap-2 px-3 py-1.5 text-sm font-semibold bg-base-200 border border-base-100 rounded-lg transition-colors;
-
-  &:hover {
-    @apply border-primary-500;
-  }
-}
-
 .editor-input {
-  background: #1c2128;
-  caret-color: var(--primary-500);
+  background: var(--base-200);
 
   &,
   &::placeholder {

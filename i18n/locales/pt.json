@@ -1,130 +1,55 @@
 {
-  "about": {
-    "who-am-i": {
-      "description": {
-        "a-k-a": "conhecido como",
-        "my-name-is": "Meu nome é",
-        "text": "sou um Engenheiro de Software e atualmente trabalho com fintech e meios de pagamento no Brasil, desenvolvendo e mantendo aplicativos para máquinas de cartão de crédito, bancos digitais, portais de venda e outros softwares do setor."
-      },
-      "title": "Quem sou?"
-    },
-    "knowledge-and-experience": {
-      "description": {
-        "education-and-experience-details": "e hoje atuo como Diretor de Tecnologia na AltPay, em fintech e meios de pagamento. No dia a dia uso JavaScript/TypeScript com NestJS, Nitro, Vue, Nuxt, React e Next.js, bancos como PostgreSQL, MySQL e MongoDB, e desenvolvo apps Android nativos para máquinas de cartão com Kotlin e Jetpack Compose.",
-        "education-and-experience-intro": "Eu estou me graduando em Engenharia de Software na"
-      },
-      "title": "Conhecimento e Experiência"
-    }
-  },
   "header": {
-    "about": "Sobre mim",
-    "contact-me": "Contate me",
+    "skip": "Pular para o conteúdo",
+    "home": "Ícaro Rocha, início",
+    "nav": "Principal",
+    "menu": "Menu",
+    "close": "Fechar",
+    "language": "Idioma",
     "projects": "Projetos",
-    "blog": "Blog"
+    "experience": "Experiência",
+    "skills": "Tecnologias",
+    "blog": "Blog",
+    "contact": "Enviar mensagem"
   },
-  "profile": {
-    "contact-me": "Contate me",
-    "details": "um Engenheiro de Software em fintech e meios de pagamento. Transformo desafios em soluções tecnológicas, sempre inovando e aprendendo no processo.",
-    "hello-i-am": {
-      "title": "Olá, sou"
-    },
+  "hero": {
+    "title": "Engenheiro de software em fintech e meios de pagamento",
+    "text": "Sou o Ícaro Rocha, o Pato. Faço aplicativos para máquinas de cartão, bancos digitais e portais de venda, e desde maio de 2025 sou diretor de tecnologia da AltPay.",
+    "see-projects": "Ver projetos",
     "photo-alt": "Desenho meu feito a caneta azul, com camisa social escura"
   },
   "projects": {
-    "title": "Meus projetos",
-    "icons-alt": "Ícone do projeto {project_name}",
-    "preview-alt": "Prévia do projeto {project_name}",
+    "title": "Projetos",
+    "description": "Alguns eu fiz para aprender, outros para ganhar dinheiro.",
+    "open": "Abrir o {name}",
+    "source": "Ver o código",
+    "source-of": "Ver o código do {name}",
+    "languages": "Em {list}",
     "flaggleversus": {
-      "description": "O Flaggle Versus é um jogo de adivinhar bandeiras feito para o celular. Dá para jogar sozinho em seis modos, desafiar os amigos em tempo real ou disputar o ranking do desafio diário. Fiz com Nuxt, Nitro, MongoDB e Ably."
+      "description": "Jogo de adivinhar bandeiras para o celular. Tem seis modos para jogar sozinho, partidas em tempo real com os amigos e um desafio diário com ranking.",
+      "stack": "Nuxt, Nitro, MongoDB e Ably"
     },
     "tonebook": {
-      "description": "O Tonebook leva o timbre de músicas conhecidas para a pedaleira LIVTRA NanoCore direto do navegador, via Web MIDI. Dá para ajustar cada efeito enquanto toca e salvar o preset no pedal, com comandos SysEx que descobri por engenharia reversa."
+      "description": "Manda o timbre de músicas conhecidas para a pedaleira LIVTRA NanoCore, direto do navegador. Descobri os comandos SysEx por engenharia reversa.",
+      "stack": "Web MIDI"
     },
     "easyfinance": {
-      "description": "O Easy Finance é um app de finanças pessoais para Android e navegador. Você cadastra orçamentos, custos e metas, acompanha o saldo previsto do mês e importa o extrato do banco em OFX. Fiz o app e a API no mesmo projeto Nuxt, com MongoDB e Capacitor."
+      "description": "Finanças pessoais no Android e no navegador: orçamentos, metas, saldo previsto do mês e importação do extrato em OFX. O app e a API ficam no mesmo projeto.",
+      "stack": "Nuxt, MongoDB e Capacitor"
     },
     "pontodigital": {
-      "description": "O PontoDigital é uma plataforma inovadora para gestão de ponto. Ela permite monitorar equipes presenciais, remotas e híbridas em tempo real, com relatórios detalhados e personalização. Oferece integração via API, segurança e suporte dedicado para empresas de todos os portes."
-    },
-    "supported-languages": "Idiomas suportados",
-    "try-it-out": "Saiba mais",
-    "source-code": "Código Fonte",
-    "rocketlaunches": {
-      "description": "O RocketLaunches é o aplicativo para entusiastas do espaço! Com ele é possivel saber os prócimos lançamentos de foguetes, explorar informações sobre missões e ver as ultimas noticias sobre exploração espacial. Também há opções para desenvolvedores que desejam integrar esses dados em seus projetos."
+      "description": "Controle de ponto para equipes presenciais, remotas e híbridas. A empresa acompanha em tempo real, tira relatórios e integra por API."
     },
     "gbreath": {
-      "description": "O GBreath é um projeto de código aberto para ajudar praticantes de meditação com técnicas de respiração. Com ele, os usuários podem aprimorar suas habilidades de respiração e promover o bem-estar. É uma ferramenta acessível e fácil de usar, perfeita para quem busca relaxamento ou controle emocional."
-    },
-    "description": "Essa é a lista dos projetos com que tenho mais satisfação dos resultados, alguns deles fiz para aprender tecnologias novas e outros fiz buscando ter ganhos a partir deles."
-  },
-  "contact-me": {
-    "title": "Me Contate",
-    "description": "Se interessou em um dos meus projetos, perfil ou habidades? Entre em contato comigo",
-    "form": {
-      "email": {
-        "label": "Email",
-        "placeholder": "Seu email"
-      },
-      "name": {
-        "label": "Nome",
-        "placeholder": "Seu nome"
-      },
-      "subject": {
-        "label": "Assunto",
-        "placeholder": "Assunto do contato"
-      },
-      "message": {
-        "label": "Mensagem",
-        "placeholder": "Sua mensagem"
-      },
-      "submit-text": "Enviar mensagem",
-      "submiting-text": "Enviando mensagem...",
-      "error": {
-        "title": "Erro ao enviar seu contato",
-        "error": "Erro",
-        "unknown-error": "Erro desconhecido!"
-      },
-      "success": {
-        "title": "Seu contato foi enviado com sucesso",
-        "description": "Obrigado pelo seu contato! Em breve você receberá uma resposta em seu email"
-      }
-    },
-    "prefer-another-contact-method": "Prefere entrar em contato de outra forma?"
-  },
-  "skills": {
-    "title": "Minhas Habilidades",
-    "description": "Aqui você encontrará algumas das tecnologias que utilizo no meu dia a dia como desenvolvedor",
-    "backend": {
-      "title": "Back End"
-    },
-    "frontend": {
-      "title": "Front End"
-    },
-    "mobile": {
-      "title": "Mobile"
-    },
-    "payments": {
-      "title": "Fintech e Meios de Pagamento"
-    },
-    "miscellaneous": {
-      "title": "Diversos"
+      "description": "Exercícios de respiração para quem medita. O código é aberto."
     }
-  },
-  "github-activity": {
-    "title": "Atividade no GitHub",
-    "description": "{total} contribuições no último ano, entre trabalho e projetos pessoais",
-    "tooltip": "Nenhuma contribuição em {date} | 1 contribuição em {date} | {count} contribuições em {date}",
-    "see-profile": "Ver meu perfil no GitHub",
-    "less": "Menos",
-    "more": "Mais"
-  },
-  "footer": {
-    "back-to-top": "Voltar ao topo"
   },
   "experience": {
     "title": "Experiência",
-    "present": "atual",
-    "see-more": "Ver mais no LinkedIn",
+    "present": "hoje",
+    "education": "Curso Engenharia de Software na {school}.",
+    "school": "Universidade Cruzeiro do Sul",
+    "see-more": "Ver o histórico no LinkedIn",
     "roles": {
       "cto": "Diretor de Tecnologia",
       "engineer": "Engenheiro de Software",
@@ -132,9 +57,44 @@
       "intern": "Estagiário de Desenvolvimento"
     }
   },
+  "skills": {
+    "title": "Tecnologias do dia a dia",
+    "backend": "Back-end",
+    "frontend": "Front-end",
+    "mobile": "Mobile",
+    "payments": "Pagamentos",
+    "miscellaneous": "Infra e testes"
+  },
+  "activity": {
+    "title": "{total} contribuições no {sources} no último ano",
+    "description": "Entre trabalho e projetos pessoais.",
+    "tooltip": "Nenhuma contribuição em {date} | 1 contribuição em {date} | {count} contribuições em {date}",
+    "see-profile": "Ver perfil no {name}",
+    "less": "Menos",
+    "more": "Mais"
+  },
+  "contact-me": {
+    "title": "Fale comigo",
+    "description": "Escreva por aqui ou direto no email.",
+    "form": {
+      "name": "Nome",
+      "email": "Email",
+      "subject": "Assunto",
+      "message": "Mensagem",
+      "submit": "Enviar mensagem",
+      "submitting": "Enviando…",
+      "error": "Sua mensagem não foi enviada. Tente de novo ou escreva para {email}.",
+      "success": "Mensagem enviada. A resposta chega no seu email.",
+      "required": "Preencha este campo.",
+      "invalid-email": "Escreva um email como nome{'@'}exemplo.com."
+    }
+  },
+  "footer": {
+    "back-to-top": "Voltar ao topo"
+  },
   "blog": {
     "title": "Blog",
-    "description": "Escrevo aqui sobre o que aprendo nos meus projetos e no trabalho, quase sempre sobre back-end, Nuxt e Nitro.",
+    "description": "O que aprendo nos meus projetos e no trabalho, quase sempre sobre back-end, Nuxt e Nitro.",
     "empty": "Nenhum post por enquanto.",
     "back": "Voltar para o blog",
     "read-more": "Ler post",
@@ -147,7 +107,7 @@
     "export-pdf": "Exportar PDF",
     "all-posts": "Todos os posts",
     "tag-title": "Posts com a tag",
-    "tag-count": "Nenhum post com essa tag. | 1 post, do mais recente para o mais antigo. | {count} posts, do mais recente para o mais antigo.",
+    "tag-count": "Nenhum post com essa tag. | 1 post. | {count} posts, do mais recente para o mais antigo.",
     "open-editor": "Abrir o editor de Markdown"
   },
   "editor": {
@@ -161,7 +121,7 @@
     "reset-confirm": "Trocar o rascunho atual pelo exemplo? O texto atual vai ser perdido.",
     "parse-error": "Não deu para ler o frontmatter. Confira a sintaxe entre os dois ---.",
     "empty": "Escreva algo à esquerda para ver a prévia.",
-    "placeholder": "Escreva seu post em Markdown...",
+    "placeholder": "Escreva seu post em Markdown…",
     "voice-hint": "Escolha a voz do texto. As regras de formato vão junto em todas.",
     "unclosed-fence": "Tem um bloco de código sem fechamento. Cada bloco precisa de uma linha com ``` no fim, antes do texto seguinte.",
     "voices": {

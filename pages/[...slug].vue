@@ -34,34 +34,34 @@ const copyMarkdown = () =>
 </script>
 
 <template>
-  <article v-if="page" class="w-full max-w-3xl mx-auto">
+  <article v-if="page" class="w-[min(100%-2*var(--gut),46rem)] mx-auto pt-10 pb-16 lg:pb-28 print:!w-full print:!p-0">
     <nuxt-link
       v-if="route.path.startsWith('/blog/')"
       to="/blog"
-      class="inline-flex items-center gap-1 text-sm font-semibold hover:!text-primary-400 print:hidden"
+      class="link inline-flex items-center gap-1 py-2.5 print:hidden"
     >
       <Icon name="tabler:arrow-left" size="16" />
       {{ $t("blog.back") }}
     </nuxt-link>
 
-    <h1 class="!text-3xl sm:!text-4xl !font-bold mt-6 leading-tight">
+    <h1 class="title mt-6">
       {{ page.title }}
     </h1>
 
     <div
       v-if="date"
-      class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-4 text-sm"
+      class="flex flex-wrap items-center gap-x-5 mt-4 text-sm text-muted"
     >
       <time :datetime="page.date">{{ date }}</time>
       <BlogTag v-for="tag in page.tags" :key="tag" :tag="tag" />
     </div>
 
     <div class="flex flex-wrap gap-2 mt-6 print:hidden">
-      <button type="button" class="post-action" @click="copyMarkdown">
+      <button type="button" class="action" @click="copyMarkdown">
         <Icon :name="copied ? 'tabler:check' : 'tabler:markdown'" size="18" />
         {{ $t(copied ? "blog.copied-markdown" : "blog.copy-markdown") }}
       </button>
-      <button type="button" class="post-action" @click="exportPdf()">
+      <button type="button" class="action" @click="exportPdf()">
         <Icon name="tabler:file-type-pdf" size="18" />
         {{ $t("blog.export-pdf") }}
       </button>
@@ -72,13 +72,3 @@ const copyMarkdown = () =>
     <BlogToc v-if="page.body?.toc?.links" :links="page.body.toc.links" />
   </article>
 </template>
-
-<style lang="scss" scoped>
-.post-action {
-  @apply flex items-center gap-2 px-3 py-1.5 text-sm font-semibold bg-base-200 border border-base-100 rounded-lg transition-colors;
-
-  &:hover {
-    @apply border-primary-500;
-  }
-}
-</style>

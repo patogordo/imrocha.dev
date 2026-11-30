@@ -1,13 +1,16 @@
 <template>
-  <main
-    class="w-full h-fit py-8 px-72 max-xl:px-32 max-lg:px-24 max-md:px-12 max-sm:px-8 print:!p-0"
+  <a
+    href="#content"
+    class="btn-primary sr-only focus:not-sr-only focus:!fixed focus:!top-3 focus:!left-3 focus:!px-6 z-50 print:hidden"
   >
-    <section class="w-full flex flex-col items-center print:hidden">
-      <HeroHeader />
+    {{ $t("header.skip") }}
+  </a>
 
-      <span class="mt-12" />
-    </section>
+  <SiteHeader />
 
+  <main id="content" class="pt-[4.5rem] print:!p-0">
     <slot />
   </main>
+
+  <SiteFooter />
 </template>

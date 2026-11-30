@@ -12,7 +12,7 @@
     --base-300: #ffffff;
   }
 
-  #{$root} :is(main > section:first-child, .print\:hidden, .toc, .code-block-copy) {
+  #{$root} :is(.print\:hidden, .toc, .code-block-copy) {
     display: none !important;
   }
 
@@ -46,14 +46,6 @@
   }
 
   #{$root} .prose-content {
-    a:not(.code-block-copy) {
-      @apply text-primary-800 decoration-primary-700;
-    }
-
-    :not(pre) > code {
-      @apply text-secondary-700;
-    }
-
     blockquote p {
       color: #444;
     }
@@ -69,7 +61,6 @@
 
     .code-block-header {
       background: #2d333b;
-      border-color: #393f46;
 
       > span {
         color: #b0b4d0;

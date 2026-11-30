@@ -4,35 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
+        ink: "var(--ink)",
+        muted: "var(--muted)",
         base: "var(--base)",
-        "base-100": "var(--base-100)",
-        "base-200": "var(--base-200)",
-        "base-300": "var(--base-300)",
-
-        ...generateColorVariants("primary"),
-        ...generateColorVariants("secondary"),
-        ...generateColorVariants("success"),
-        ...generateColorVariants("info"),
-        ...generateColorVariants("warning"),
-        ...generateColorVariants("error"),
+        ...tokens("base", [100, 200, 300]),
+        ...tokens("primary", [300, 400, 500, 800]),
+        ...tokens("secondary", [300, 400, 500]),
+        ...tokens("warning", [400, 500]),
+        ...tokens("error", [500]),
       },
     },
   },
   plugins: [],
 };
 
-/**
- * Function to generate tailwind color shade variables from 100 to 900
- *
- * @param {string} colorName Is the name of the desired color variable
- * @returns returns an object with variants from 100 to 900
- */
-function generateColorVariants(colorName) {
-  const variants = {
-    [`${colorName}`]: `var(--${colorName})`,
-  };
-  for (let i = 100; i <= 900; i += 100) {
-    variants[`${colorName}-${i}`] = `var(--${colorName}-${i})`;
-  }
-  return variants;
+/** `tokens("base", [100])` gives `{ "base-100": "var(--base-100)" }` (see assets/scss/variables.scss) */
+function tokens(name, steps) {
+  return Object.fromEntries(steps.map((step) => [`${name}-${step}`, `var(--${name}-${step})`]));
 }

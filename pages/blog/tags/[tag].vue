@@ -20,23 +20,20 @@ useHead({ title: () => `#${tag.value} · ${t("blog.title")} · Ícaro Rocha` });
 </script>
 
 <template>
-  <section class="w-full max-w-3xl mx-auto flex flex-col items-start">
+  <section class="wrap section">
     <nuxt-link
       to="/blog"
-      class="inline-flex items-center gap-1 text-sm font-semibold hover:!text-primary-400"
+      class="link inline-flex items-center gap-1 py-2.5"
     >
       <Icon name="tabler:arrow-left" size="16" />
       {{ $t("blog.all-posts") }}
     </nuxt-link>
 
-    <h2 class="mt-6 mb-2">
-      {{ $t("blog.tag-title") }}
-      <span class="!text-primary-400">#{{ tag }}</span>
-    </h2>
-    <p class="text-lg">
+    <h1 class="title mt-6">{{ $t("blog.tag-title") }} #{{ tag }}</h1>
+    <p class="mt-3 text-lg">
       {{ $t("blog.tag-count", { count: posts?.length ?? 0 }, posts?.length ?? 0) }}
     </p>
 
-    <BlogPostList v-if="posts?.length" :posts="posts" class="mt-12" />
+    <BlogPostList v-if="posts?.length" :posts="posts" class="mt-16" />
   </section>
 </template>

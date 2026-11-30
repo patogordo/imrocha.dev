@@ -9,7 +9,7 @@ export default defineNuxtConfig({
         { rel: "icon", sizes: "48x48", href: "/favicon.ico" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       ],
-      meta: [{ name: "theme-color", content: "#22272e" }],
+      meta: [{ name: "theme-color", content: "#f6f2e8" }],
     },
   },
   modules: [
@@ -27,7 +27,6 @@ export default defineNuxtConfig({
     experimental: { sqliteConnector: "native" },
     build: {
       markdown: {
-        // Same palette as the site (base-100/200/300 come from GitHub Dark Dimmed)
         highlight: {
           theme: "one-dark-pro",
           langs: ["ts", "js", "json", "bash", "vue", "dockerfile", "yaml"],
@@ -48,8 +47,7 @@ export default defineNuxtConfig({
   },
   fonts: {
     families: [
-      { name: "Inter", provider: "google" },
-      { name: "Russo One", provider: "google" },
+      { name: "Rethink Sans", provider: "google", weights: [400, 500, 600] },
       { name: "JetBrains Mono", provider: "google" },
     ],
   },

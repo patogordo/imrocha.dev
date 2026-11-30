@@ -1,61 +1,27 @@
 <script setup lang="ts">
 import { appConfig } from "~/config/app";
+
+const links = [
+  { label: appConfig.contactMailAddress, href: `mailto:${appConfig.contactMailAddress}` },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/icaromiguel/" },
+  { label: "GitHub", href: `https://github.com/${appConfig.githubUser}` },
+];
 </script>
 
 <template>
-  <section id="contact-me" class="w-full flex flex-col items-center">
-    <h3 class="text-xl text-center mb-2 mt-12">
-      {{ $t("contact-me.title") }}
-    </h3>
+  <section id="contact-me" class="section bg-base-200">
+    <div class="wrap grid lg:grid-cols-2 gap-x-6 gap-y-10">
+      <div>
+        <h2 class="title">{{ $t("contact-me.title") }}</h2>
+        <p class="mt-6 text-lg">{{ $t("contact-me.description") }}</p>
+        <ul role="list" class="mt-4 text-lg">
+          <li v-for="link in links" :key="link.href">
+            <a :href="link.href" target="_blank" rel="noopener noreferrer" class="link inline-block py-2.5" translate="no">{{ link.label }}</a>
+          </li>
+        </ul>
+      </div>
 
-    <p class="text-lg text-center">
-      {{ $t("contact-me.description") }}
-    </p>
-
-    <span class="mt-12" />
-
-    <ContactMeForm />
-
-    <div class="w-full h-[1px] bg-gray-700 mt-12"></div>
-
-    <span class="mt-12">{{
-      $t("contact-me.prefer-another-contact-method")
-    }}</span>
-
-    <span class="mt-6" />
-
-    <div class="w-full flex max-sm:flex-col items-center justify-center gap-4">
-      <a
-        class="flex items-center justify-center gap-2"
-        href="https://github.com/patogordo"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Icon name="ri:github-fill" size="24" />
-        <span class="font-semibold underline underline-offset-2">GitHub</span>
-      </a>
-
-      <a
-        class="flex items-center justify-center gap-2"
-        href="https://www.linkedin.com/in/icaromiguel/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Icon name="skill-icons:linkedin" size="24" />
-        <span class="font-semibold underline underline-offset-2">LinkedIn</span>
-      </a>
-
-      <a
-        class="flex items-center justify-center gap-2"
-        :href="`mailto:${appConfig.contactMailAddress}`"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Icon name="uil:envelope-alt" size="24" />
-        <span class="font-semibold underline underline-offset-2">{{
-          appConfig.contactMailAddress
-        }}</span>
-      </a>
+      <ContactMeForm />
     </div>
   </section>
 </template>
