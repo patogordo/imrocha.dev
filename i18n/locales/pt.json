@@ -55,7 +55,9 @@
       "engineer": "Engenheiro de Software",
       "developer": "Desenvolvedor de Software",
       "intern": "Estagiário de Desenvolvimento"
-    }
+    },
+    "years": "{n} ano | {n} anos",
+    "months": "{n} mês | {n} meses"
   },
   "skills": {
     "title": "Tecnologias do dia a dia",

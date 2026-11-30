@@ -55,7 +55,9 @@
       "engineer": "Software Engineer",
       "developer": "Software Developer",
       "intern": "Software Developer Intern"
-    }
+    },
+    "years": "{n} year | {n} years",
+    "months": "{n} month | {n} months"
   },
   "skills": {
     "title": "Everyday tech",

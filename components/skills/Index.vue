@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-// Real products carry their real icon; practices and standards are plain text
-type Item = { name: string; icon?: string; color?: string };
+// Real products carry their real icon; practices and standards use a generic one that explains them
+// `size` evens out the icons whose drawing has margin around it
+type Item = { name: string; icon: string; color?: string; size?: number };
 
 const stacks: { name: string; items: Item[] }[] = [
   {
@@ -22,9 +23,9 @@ const stacks: { name: string; items: Item[] }[] = [
       { name: "Docker", icon: "logos:docker-icon" },
       { name: "OpenAPI", icon: "logos:swagger" },
       { name: "Stripe", icon: "simple-icons:stripe", color: "#635bff" },
-      { name: "RESTful" },
-      { name: "WebSockets" },
-      { name: "Microservices" },
+      { name: "RESTful", icon: "vscode-icons:file-type-rest", size: 24 },
+      { name: "WebSockets", icon: "logos:websocket" },
+      { name: "Microservices", icon: "fluent-color:org-24", size: 26 },
     ],
   },
   {
@@ -56,9 +57,9 @@ const stacks: { name: string; items: Item[] }[] = [
     name: "payments",
     items: [
       { name: "Pix", icon: "simple-icons:pix", color: "#23a094" },
-      { name: "TEF" },
-      { name: "PCI DSS" },
-      { name: "SSL Pinning" },
+      { name: "TEF", icon: "site:card-terminal", size: 24 },
+      { name: "PCI DSS", icon: "fluent-color:shield-checkmark-24", size: 25 },
+      { name: "SSL Pinning", icon: "fluent-color:lock-closed-24", size: 25 },
     ],
   },
   {
@@ -73,7 +74,7 @@ const stacks: { name: string; items: Item[] }[] = [
       { name: "CI/CD", icon: "devicon:githubactions" },
       { name: "Observability", icon: "logos:opentelemetry-icon" },
       { name: "Sentry", icon: "simple-icons:sentry", color: "#362d59" },
-      { name: "TDD" },
+      { name: "TDD", icon: "fluent-emoji-flat:test-tube", size: 24 },
     ],
   },
 ];
@@ -95,9 +96,8 @@ const stacks: { name: string; items: Item[] }[] = [
             <ul role="list" class="flex flex-wrap gap-x-7 gap-y-3">
               <li v-for="item in stack.items" :key="item.name" class="flex items-center gap-2 text-lg">
                 <Icon
-                  v-if="item.icon"
                   :name="item.icon"
-                  size="20"
+                  :size="item.size ?? 20"
                   :style="item.color ? { color: item.color } : undefined"
                   aria-hidden="true"
                 />

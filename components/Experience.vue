@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-const { locale } = useI18n();
+const { t, locale } = useI18n();
 
 // Kept short on purpose, the full history lives on LinkedIn
 const jobs = [
@@ -15,6 +15,18 @@ const formatMonth = (month: string) =>
     month: "short",
     year: "numeric",
   });
+
+// First and last month both count, like on LinkedIn: May 2025 to November 2026 is 1 year and 7 months
+const duration = (start: string, end = new Date().toISOString().slice(0, 7)) => {
+  const [from, to] = [start, end].map((month) => Number(month.slice(0, 4)) * 12 + Number(month.slice(5)));
+  const total = to! - from! + 1;
+  const years = Math.floor(total / 12);
+  const months = total % 12;
+  return new Intl.ListFormat(locale.value, { type: "conjunction" }).format([
+    ...(years ? [t("experience.years", years)] : []),
+    ...(months ? [t("experience.months", months)] : []),
+  ]);
+};
 </script>
 
 <template>
@@ -47,16 +59,15 @@ const formatMonth = (month: string) =>
         <li
           v-for="job in jobs"
           :key="`${job.company}-${job.role}`"
-          class="py-5 border-t border-base-100 last:border-b"
+          class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 border-t border-base-100 last:border-b"
         >
-          <p class="text-xl lg:text-2xl tracking-[-0.01em]">{{ $t(`experience.roles.${job.role}`) }}</p>
-          <p class="flex flex-wrap justify-between gap-x-6 mt-1 text-muted">
-            <span translate="no">{{ job.company }}</span>
-            <span>
-              <time :datetime="job.start">{{ formatMonth(job.start) }}</time> –
-              <time v-if="job.end" :datetime="job.end">{{ formatMonth(job.end) }}</time>
-              <template v-else>{{ $t("experience.present") }}</template>
-            </span>
+          <p class="col-span-2 sm:col-span-1 text-xl lg:text-2xl tracking-[-0.01em]">{{ $t(`experience.roles.${job.role}`) }}</p>
+          <p class="row-start-2 text-muted" translate="no">{{ job.company }}</p>
+          <p class="row-start-2 sm:row-start-1 col-start-2 text-right whitespace-nowrap">{{ duration(job.start, job.end) }}</p>
+          <p class="col-span-2 sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:text-right text-muted whitespace-nowrap">
+            <time :datetime="job.start">{{ formatMonth(job.start) }}</time> –
+            <time v-if="job.end" :datetime="job.end">{{ formatMonth(job.end) }}</time>
+            <template v-else>{{ $t("experience.present") }}</template>
           </p>
         </li>
       </ol>

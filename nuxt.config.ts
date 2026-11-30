@@ -35,8 +35,10 @@ export default defineNuxtConfig({
     },
   },
   icon: {
+    customCollections: [{ prefix: "site", dir: "./assets/icons" }],
     clientBundle: {
       scan: true,
+      includeCustomCollections: true,
       sizeLimitKb: 512,
     },
   },
