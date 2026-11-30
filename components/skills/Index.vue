@@ -58,7 +58,7 @@ const stacks: { name: string; items: Item[] }[] = [
     items: [
       { name: "Pix", icon: "simple-icons:pix", color: "#23a094" },
       { name: "TEF", icon: "site:card-terminal", size: 24 },
-      { name: "ISO 8583", icon: "site:globe-check", size: 25 },
+      { name: "ISO 8583", icon: "site:globe-check", size: 25, egg: true },
       { name: "PCI DSS", icon: "fluent-color:shield-checkmark-24", size: 25 },
       { name: "SSL Pinning", icon: "fluent-color:lock-closed-24", size: 25 },
     ],
@@ -97,7 +97,7 @@ const stacks: { name: string; items: Item[] }[] = [
           <dt class="text-xl">{{ $t(`skills.${stack.name}`) }}</dt>
           <dd>
             <ul v-reveal:items role="list" class="flex flex-wrap gap-x-7 gap-y-3">
-              <li v-for="(item, i) in stack.items" :key="item.name" class="tech flex items-center gap-2 text-lg" :style="{ '--i': i }">
+              <li v-for="(item, i) in stack.items" :key="item.name" class="tech relative flex items-center gap-2 text-lg" :style="{ '--i': i }">
                 <Icon
                   :name="item.icon"
                   :size="item.size ?? 20"
@@ -105,6 +105,7 @@ const stacks: { name: string; items: Item[] }[] = [
                   aria-hidden="true"
                 />
                 <span translate="no">{{ item.name }}</span>
+                <SkillsReceipt v-if="item.egg" />
               </li>
             </ul>
           </dd>

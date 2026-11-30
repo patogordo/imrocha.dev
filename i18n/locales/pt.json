@@ -16,7 +16,8 @@
     "title": "Engenheiro de software em *fintech* e *meios de pagamento*",
     "text": "Sou o Ícaro Rocha, o Pato. Faço aplicativos para máquinas de cartão, bancos digitais e portais de venda, e desde maio de 2025 sou diretor de tecnologia da AltPay.",
     "see-projects": "Ver projetos",
-    "photo-alt": "Desenho meu feito a caneta azul, com camisa social escura"
+    "photo-alt": "Desenho meu feito a caneta azul, com camisa social escura",
+    "scribble": "Rabiscar o retrato"
   },
   "projects": {
     "title": "Projetos",
@@ -66,7 +67,23 @@
     "frontend": "Front-end",
     "mobile": "Mobile",
     "payments": "Pagamentos",
-    "miscellaneous": "Infra e testes"
+    "miscellaneous": "Infra e testes",
+    "receipt": {
+      "open": "Passar o cartão na ISO 8583",
+      "title": "Maquininha do Pato",
+      "joke": "Comprovante de mentira",
+      "card": "Cartão",
+      "amount": "Valor",
+      "nsu": "NSU",
+      "answer": "Resposta",
+      "answers": {
+        "00": "APROVADA",
+        "51": "SALDO INSUFICIENTE",
+        "57": "PATO NÃO PERMITIDO"
+      },
+      "again": "Passar de novo",
+      "close": "Fechar"
+    }
   },
   "activity": {
     "title": "{total} contribuições no {sources} no último ano",
@@ -96,6 +113,7 @@
     "back-to-top": "Voltar ao topo",
     "profiles": "Perfis",
     "hurry-duck": "Apressar o pato",
+    "wake-duck": "Acordar o pato",
     "quack": "QUÁ!"
   },
   "blog": {

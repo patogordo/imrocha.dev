@@ -35,16 +35,19 @@ const words = computed(() => {
 
       <!-- The drawing's paper is the page's paper, so it has no frame: the shoulders end on the next ground -->
       <div class="draw lg:col-start-7 lg:col-span-6 lg:row-start-1 flex items-end justify-center lg:justify-end max-lg:mt-8">
-        <NuxtImg
-          src="/images/fuça.png"
-          :alt="$t('hero.photo-alt')"
-          width="640"
-          height="640"
-          format="webp"
-          quality="90"
-          fetchpriority="high"
-          class="portrait w-full max-w-[22rem] sm:max-w-[36rem] lg:max-w-none select-none"
-        />
+        <div class="relative w-full max-w-[22rem] sm:max-w-[36rem] lg:max-w-none">
+          <NuxtImg
+            src="/images/fuça.png"
+            :alt="$t('hero.photo-alt')"
+            width="640"
+            height="640"
+            format="webp"
+            quality="90"
+            fetchpriority="high"
+            class="portrait w-full select-none"
+          />
+          <HeroDoodles />
+        </div>
       </div>
     </div>
   </section>

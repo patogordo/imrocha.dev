@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 // "Pato" (duck) is the nickname: the duck of assets/logos/duck.svg swims from edge to edge, forever.
 // Each click makes it faster for a while. Too many and it flies at the screen, then starts over from the left.
+// Late at night it sleeps, and whoever wakes it up is one click away from that.
 const PATIENCE = 5;
 const CALM_DOWN = 4000;
 
@@ -11,6 +12,11 @@ const face = ref<SVGElement>();
 const stage = ref<"swim" | "fly" | "scare">("swim");
 const reduced = usePreferredReducedMotion();
 
+const now = useNow({ interval: 60_000 });
+const woken = ref(false);
+const angry = ref(false);
+const asleep = computed(() => !woken.value && (now.value.getHours() >= 23 || now.value.getHours() < 6));
+
 let clicks = 0;
 let calm: ReturnType<typeof setTimeout> | undefined;
 
@@ -20,12 +26,17 @@ const setSpeed = (rate: number) => loops().forEach((animation) => animation.upda
 
 function calmDown() {
   clicks = 0;
+  angry.value = false;
   setSpeed(1);
 }
 
 async function hurry() {
   if (stage.value !== "swim") return;
   clearTimeout(calm);
+  if (asleep.value) {
+    woken.value = angry.value = true;
+    clicks = PATIENCE - 2;
+  }
   clicks += 1;
   if (clicks >= PATIENCE) return attack();
   setSpeed(1 + clicks * 0.8);
@@ -65,6 +76,11 @@ async function attack() {
   }
 }
 
+watch(asleep, (sleeps) => {
+  if (sleeps) setSpeed(0.4);
+  else if (!clicks) setSpeed(1);
+});
+onMounted(() => asleep.value && setSpeed(0.4));
 onBeforeUnmount(() => clearTimeout(calm));
 </script>
 
@@ -75,12 +91,22 @@ onBeforeUnmount(() => clearTimeout(calm));
       type="button"
       class="duck"
       :class="{ invisible: stage !== 'swim' }"
-      :aria-label="$t('footer.hurry-duck')"
+      :aria-label="$t(asleep ? 'footer.wake-duck' : 'footer.hurry-duck')"
       :disabled="reduced === 'reduce'"
       @click="hurry"
     >
       <svg class="bob" viewBox="0 4 64 60" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <g class="hop"><use href="#pond-duck" /></g>
+        <g class="hop">
+          <use href="#pond-duck" />
+          <g v-if="asleep">
+            <circle cx="39.500" cy="18.500" r="4" fill="var(--ink)" />
+            <path d="M36 18.500q3.500 3.200 7 0" stroke="var(--base-300)" stroke-width="2.400" />
+          </g>
+          <path v-if="angry" d="m35 11.500 8.500 4" stroke="var(--base-300)" stroke-width="3" />
+        </g>
+        <g v-if="asleep" stroke="var(--primary-800)" stroke-width="2.200">
+          <path v-for="i in 3" :key="i" class="z" :style="{ '--i': i }" d="M54 4h6l-6 7h6" />
+        </g>
       </svg>
     </button>
     <div class="water" aria-hidden="true" />
@@ -171,6 +197,11 @@ onBeforeUnmount(() => clearTimeout(calm));
     display: block;
     width: 100%;
     overflow: visible;
+  }
+
+  .z {
+    transform: translate(calc(var(--i) * 5px), calc(var(--i) * -6px)) scale(calc(0.4 + var(--i) * 0.2));
+    transform-box: fill-box;
   }
 
   .hop {
@@ -274,6 +305,10 @@ onBeforeUnmount(() => clearTimeout(calm));
     .water::before {
       animation: flow 2.6s linear infinite;
     }
+
+    .z {
+      animation: z 1.5s linear calc(var(--i) * -0.5s) infinite;
+    }
   }
 }
 
@@ -292,6 +327,20 @@ onBeforeUnmount(() => clearTimeout(calm));
   }
   to {
     transform: translateY(0.25rem) rotate(-4deg);
+  }
+}
+
+@keyframes z {
+  from {
+    opacity: 0;
+    transform: translate(-4px, 4px) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(12px, -20px) scale(1.1);
   }
 }
 

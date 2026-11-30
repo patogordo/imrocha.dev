@@ -13,4 +13,5 @@
   </main>
 
   <SiteFooter />
+  <SiteFlock />
 </template>
