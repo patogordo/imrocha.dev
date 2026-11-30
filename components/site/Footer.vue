@@ -7,10 +7,8 @@ const profiles = [
   { name: "LinkedIn", href: appConfig.linkedinUrl },
 ];
 
-// Smooth only here, on purpose: everywhere else the page jumps (see global.scss)
-const reduced = usePreferredReducedMotion();
 const backToTop = () => {
-  window.scrollTo({ top: 0, behavior: reduced.value === "reduce" ? "auto" : "smooth" });
+  scrollToTop();
   document.getElementById("content")?.focus({ preventScroll: true });
 };
 </script>

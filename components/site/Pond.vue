@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 // "Pato" (duck) is the nickname: the duck of assets/logos/duck.svg swims from edge to edge, forever.
 // Each click makes it faster for a while. Too many and it flies at the screen, then starts over from the left.
-const PATIENCE = 6;
+const PATIENCE = 5;
 const CALM_DOWN = 4000;
 
 const pond = ref<HTMLElement>();
@@ -159,6 +159,13 @@ onBeforeUnmount(() => clearTimeout(calm));
     left: 0;
     width: 5rem;
     transform: translateX(70cqw);
+  }
+
+  // Easier to hit while it runs
+  .duck::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -1rem;
   }
 
   .bob {

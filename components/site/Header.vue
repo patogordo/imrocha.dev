@@ -9,6 +9,14 @@ const links = [
 // The phone menu is a native popover: Esc, focus and aria-expanded come from the browser
 const menu = ref<HTMLElement>();
 const closeMenu = () => menu.value?.hidePopover();
+
+// The logo on the home page goes back to the top, and the router has nowhere to go
+const route = useRoute();
+const onLogo = (event: MouseEvent) => {
+  if (route.path !== "/" || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  scrollToTop();
+};
 </script>
 
 <template>
@@ -19,6 +27,7 @@ const closeMenu = () => menu.value?.hidePopover();
       <nuxt-link
         to="/"
         :aria-label="$t('header.home')"
+        @click.capture="onLogo"
         class="logo flex items-center gap-3 min-h-11 text-lg font-medium"
       >
         <SiteLogo />

@@ -2,7 +2,6 @@
 @import "./content.scss";
 @import "./prose.scss";
 
-// No smooth scroll: with the keyboard, the focused link would stay off screen until it ends
 html {
   color-scheme: light;
   -webkit-tap-highlight-color: transparent;
