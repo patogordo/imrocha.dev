@@ -93,7 +93,8 @@
   },
   "footer": {
     "back-to-top": "Voltar ao topo",
-    "profiles": "Perfis"
+    "profiles": "Perfis",
+    "pause-duck": "Pausar o pato"
   },
   "blog": {
     "title": "Blog",

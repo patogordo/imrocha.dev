@@ -58,7 +58,7 @@ const stacks: { name: string; items: Item[] }[] = [
     items: [
       { name: "Pix", icon: "simple-icons:pix", color: "#23a094" },
       { name: "TEF", icon: "site:card-terminal", size: 24 },
-      { name: "ISO 8583", icon: "fluent-emoji-flat:input-numbers", size: 22 },
+      { name: "ISO 8583", icon: "site:globe-check", size: 25 },
       { name: "PCI DSS", icon: "fluent-color:shield-checkmark-24", size: 25 },
       { name: "SSL Pinning", icon: "fluent-color:lock-closed-24", size: 25 },
     ],

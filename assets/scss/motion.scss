@@ -138,19 +138,6 @@ h2.title::after {
   }
 }
 
-// The pen of the logo scribbles
-@keyframes write {
-  25% {
-    transform: translate(2px, -2px) rotate(8deg);
-  }
-  50% {
-    transform: translate(-1px, 1px) rotate(-6deg);
-  }
-  75% {
-    transform: translate(2px, 0) rotate(5deg);
-  }
-}
-
 // On load, once
 .enter {
   animation: rise 0.7s $out calc(0.1s + var(--i, 0) * 60ms) backwards;
@@ -174,14 +161,24 @@ h2.title::after {
   }
 }
 
+// The entrance is on the outer group and the hover on the inner one: changing the animation of one
+// element on hover would play its entrance again when the mouse leaves
 .logo .pen {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
   animation: rise 0.6s $out backwards;
 }
 
-.logo:hover .pen {
-  animation: write 0.7s ease-in-out;
+.logo :is(.tilt, .accent) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.4s $spring;
+}
+
+.logo:hover .tilt {
+  transform: translateY(-2px) rotate(-9deg);
+}
+
+.logo:hover .accent {
+  transform: translate(-3px, -3px);
 }
 
 // When an element reaches the screen (plugins/reveal.client.ts), once
