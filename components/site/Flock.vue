@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-// Typing "pato" (or "duck") out of a field makes a flock run across the screen, and one of them trips.
+// Typing "pato" (or "duck") out of a field, or the egg by the nickname (hero), makes a flock run across the
+// screen, and one of them trips.
 // The drawing is the one of the footer (Pond.vue).
 const WORDS = ["pato", "duck"];
 const LASTS = 8500;
@@ -18,7 +19,7 @@ const ducks = [
 ];
 const TRIPS = 6;
 
-const running = ref(false);
+const running = useState("flock", () => false);
 const reduced = usePreferredReducedMotion();
 let typed = "";
 let end: ReturnType<typeof setTimeout> | undefined;
@@ -27,8 +28,12 @@ useEventListener("keydown", (event) => {
   const field = (event.target as Element).closest?.("input, textarea, select, [contenteditable]");
   if (field || event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
   typed = (typed + event.key.toLowerCase()).slice(-4);
-  if (!WORDS.includes(typed) || running.value || reduced.value === "reduce") return;
-  running.value = true;
+  if (WORDS.includes(typed) && reduced.value !== "reduce") running.value = true;
+});
+
+watch(running, (runs) => {
+  if (!runs) return;
+  playSound("flock");
   end = setTimeout(() => (running.value = false), LASTS);
 });
 

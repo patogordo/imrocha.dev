@@ -20,23 +20,15 @@ const fields = computed(() => [
 function print() {
   tries.value += 1;
   time.value = new Date();
+  playSound("print");
+  playSound(answer.value === "00" ? "approved" : "denied");
   if (!paper.value!.matches(":popover-open")) paper.value!.showPopover();
 }
 </script>
 
 <template>
-  <button type="button" class="egg print:hidden" :aria-label="$t('skills.receipt.open')" @click="print">
-    <svg viewBox="0 0 24 28" width="20" height="23" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <template v-if="cracks === 3">
-        <path fill="var(--highlight)" d="M12 5.500c3.500 0 6 2.500 6 6V18H6v-6.500c0-3.500 2.500-6 6-6Z" />
-        <path d="M9.500 11.200v.1M14.500 11.200v.1" stroke-width="2.400" />
-        <path fill="var(--primary-500)" stroke="none" d="M9.500 14h5L12 16.500Z" />
-      </template>
-      <path v-else class="shell" d="M3.500 16.500C3.500 10 7.500 3 12 3s8.500 7 8.500 13.500" fill="var(--base-300)" />
-      <path fill="var(--base-300)" d="m3.500 16.500 3 2 2.700-3 2.800 3 2.800-3 2.700 3 3-2c0 5-3.800 8.500-8.500 8.500s-8.500-3.500-8.500-8.500Z" :stroke-opacity="cracks === 3 ? 1 : 0" />
-      <path v-if="cracks < 3" d="M3.500 16.500c0 5 3.800 8.500 8.500 8.500s8.500-3.500 8.500-8.500" />
-      <path v-if="cracks < 3" class="crack" pathLength="1" :style="{ '--crack': 0.4 + cracks * 0.3 }" stroke="var(--primary-500)" d="m3.500 16.500 3 2 2.700-3 2.800 3 2.800-3 2.700 3 3-2" />
-    </svg>
+  <button type="button" class="hatch print:hidden" :aria-label="$t('skills.receipt.open')" @click="print">
+    <SiteEgg :cracks="cracks" width="20" height="23" />
   </button>
 
   <div ref="paper" popover tabindex="-1" autofocus class="receipt" :aria-label="$t('skills.receipt.title')" role="dialog">
@@ -64,7 +56,7 @@ function print() {
 </template>
 
 <style lang="scss" scoped>
-.egg {
+.hatch {
   display: grid;
   margin-left: -0.125rem;
 
@@ -73,16 +65,6 @@ function print() {
     position: absolute;
     inset: -0.25rem;
   }
-
-  svg {
-    overflow: visible;
-    transform-origin: 50% 90%;
-  }
-}
-
-.crack {
-  stroke-dasharray: var(--crack) 1;
-  transition: stroke-dasharray 0.4s;
 }
 
 .receipt {
@@ -136,27 +118,8 @@ function print() {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .egg svg {
-    animation: wobble 4s ease-in-out infinite;
-  }
-
   .slip {
     animation: print 1.3s steps(16) backwards;
-  }
-}
-
-@keyframes wobble {
-  0%,
-  82%,
-  100% {
-    transform: none;
-  }
-  86%,
-  94% {
-    transform: rotate(-12deg);
-  }
-  90% {
-    transform: rotate(12deg);
   }
 }
 

@@ -2,7 +2,7 @@
 // "Pato" (duck) is the nickname: the duck of assets/logos/duck.svg swims from edge to edge, forever.
 // Each click makes it faster for a while. Too many and it flies at the screen, then starts over from the left.
 // Late at night it sleeps, and whoever wakes it up is one click away from that.
-const PATIENCE = 5;
+const PATIENCE = 3;
 const CALM_DOWN = 4000;
 
 const pond = ref<HTMLElement>();
@@ -17,7 +17,7 @@ const woken = ref(false);
 const angry = ref(false);
 const asleep = computed(() => !woken.value && (now.value.getHours() >= 23 || now.value.getHours() < 6));
 
-let clicks = 0;
+const clicks = ref(0);
 let calm: ReturnType<typeof setTimeout> | undefined;
 
 const loops = () =>
@@ -25,7 +25,7 @@ const loops = () =>
 const setSpeed = (rate: number) => loops().forEach((animation) => animation.updatePlaybackRate(rate));
 
 function calmDown() {
-  clicks = 0;
+  clicks.value = 0;
   angry.value = false;
   setSpeed(1);
 }
@@ -35,11 +35,12 @@ async function hurry() {
   clearTimeout(calm);
   if (asleep.value) {
     woken.value = angry.value = true;
-    clicks = PATIENCE - 2;
+    clicks.value = PATIENCE - 2;
   }
-  clicks += 1;
-  if (clicks >= PATIENCE) return attack();
-  setSpeed(1 + clicks * 0.8);
+  clicks.value += 1;
+  playSound("quack", clicks.value);
+  if (clicks.value >= PATIENCE) return attack();
+  setSpeed(1 + clicks.value * 0.8);
   calm = setTimeout(calmDown, CALM_DOWN);
 }
 
@@ -47,6 +48,7 @@ async function attack() {
   const from = duck.value!.getBoundingClientRect();
   try {
     stage.value = "fly";
+    playSound("fly");
     await nextTick();
     const x = innerWidth / 2 - from.left - from.width / 2;
     const y = innerHeight / 2 - from.top - from.height / 2;
@@ -61,6 +63,7 @@ async function attack() {
     ).finished;
 
     stage.value = "scare";
+    playSound("scare");
     await nextTick();
     const el = face.value!;
     await el.animate([{ transform: "scale(0.16)" }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(0.7, 0, 1, 0.6)" }).finished;
@@ -78,7 +81,7 @@ async function attack() {
 
 watch(asleep, (sleeps) => {
   if (sleeps) setSpeed(0.4);
-  else if (!clicks) setSpeed(1);
+  else if (!clicks.value) setSpeed(1);
 });
 onMounted(() => asleep.value && setSpeed(0.4));
 onBeforeUnmount(() => clearTimeout(calm));
@@ -108,6 +111,7 @@ onBeforeUnmount(() => clearTimeout(calm));
           <path v-for="i in 3" :key="i" class="z" :style="{ '--i': i }" d="M54 4h6l-6 7h6" />
         </g>
       </svg>
+      <SiteEgg v-if="reduced !== 'reduce'" :cracks="clicks > 1 ? 3 : clicks" class="follows" />
     </button>
     <div class="water" aria-hidden="true" />
 
@@ -190,7 +194,15 @@ onBeforeUnmount(() => clearTimeout(calm));
   .duck::after {
     content: "";
     position: absolute;
-    inset: -0.75rem -1rem;
+    inset: -0.75rem -1rem -0.75rem -2.75rem;
+  }
+
+  // The egg floats behind it
+  .follows {
+    position: absolute;
+    bottom: 0.6rem;
+    left: -1.75rem;
+    width: 1.375rem;
   }
 
   .bob {
@@ -317,7 +329,7 @@ onBeforeUnmount(() => clearTimeout(calm));
     transform: translateX(-6rem);
   }
   to {
-    transform: translateX(100cqw);
+    transform: translateX(calc(100cqw + 2rem));
   }
 }
 

@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 const { t } = useI18n();
+const flock = useState("flock", () => false);
+const reduced = usePreferredReducedMotion();
 
 // Word by word on load. Only plain spaces split: the non-breaking ones keep their words together.
 // What is between *asterisks* is highlighted, spaces included.
@@ -26,7 +28,17 @@ const words = computed(() => {
         <h1 class="text-[2.375rem] sm:text-6xl xl:text-[4rem] leading-[1.04] tracking-[-0.035em]">
           <template v-for="(word, i) in words" :key="i"><span class="enter inline-block" :class="{ joined: word.joined }" :style="{ '--i': i }"><component :is="piece.marked ? 'mark' : 'span'" v-for="piece in word.pieces" :key="piece.text">{{ piece.text }}</component></span>{{ " " }}</template>
         </h1>
-        <p class="enter mt-6 max-w-[34rem] text-lg lg:text-xl leading-relaxed" :style="{ '--i': 6 }">{{ $t("hero.text") }}</p>
+        <i18n-t keypath="hero.text" tag="p" class="enter mt-6 max-w-[34rem] text-lg lg:text-xl leading-relaxed" :style="{ '--i': 6 }">
+          <template #nickname>
+            <span class="whitespace-nowrap">{{ $t("hero.nickname") }}<button
+              v-if="reduced !== 'reduce'"
+              type="button"
+              class="release print:hidden"
+              :aria-label="$t('hero.release')"
+              @click="flock = true"
+            ><SiteEgg :cracks="flock ? 3 : 0" width="17" height="20" /></button></span>
+          </template>
+        </i18n-t>
         <div class="enter flex flex-wrap gap-3 mt-8" :style="{ '--i': 8 }">
           <a href="#contact-me" class="btn-primary max-sm:w-full">{{ $t("header.contact") }}</a>
           <a href="#projects" class="btn-secondary max-sm:w-full">{{ $t("hero.see-projects") }}</a>
@@ -59,6 +71,19 @@ const words = computed(() => {
   filter: brightness(1.07) contrast(1.08);
   mix-blend-mode: multiply;
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.release {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.3em;
+  vertical-align: -0.15em;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem;
+  }
 }
 
 // The highlighter passes after the words arrive

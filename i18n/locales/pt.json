@@ -14,10 +14,12 @@
   },
   "hero": {
     "title": "Engenheiro de software em *fintech* e *meios de pagamento*",
-    "text": "Sou o Ícaro Rocha, o Pato. Faço aplicativos para máquinas de cartão, bancos digitais e portais de venda, e desde maio de 2025 sou diretor de tecnologia da AltPay.",
+    "text": "Sou o Ícaro Rocha, o {nickname} Faço aplicativos para máquinas de cartão, bancos digitais e portais de venda, e desde maio de 2025 sou diretor de tecnologia da AltPay.",
     "see-projects": "Ver projetos",
     "photo-alt": "Desenho meu feito a caneta azul, com camisa social escura",
-    "scribble": "Rabiscar o retrato"
+    "scribble": "Rabiscar o retrato",
+    "nickname": "Pato.",
+    "release": "Soltar os patos"
   },
   "projects": {
     "title": "Projetos",

@@ -14,10 +14,12 @@
   },
   "hero": {
     "title": "Software engineer in *fintech* and *payments*",
-    "text": "I'm Ícaro Rocha, also known as Pato (Duck). I build apps for card terminals, digital banks and sales portals, and I've been Technology Director at AltPay, in Brazil, since May 2025.",
+    "text": "I'm Ícaro Rocha, also known as Pato {nickname} I build apps for card terminals, digital banks and sales portals, and I've been Technology Director at AltPay, in Brazil, since May 2025.",
     "see-projects": "See projects",
     "photo-alt": "Blue ballpoint pen drawing of me wearing a dark button-up shirt",
-    "scribble": "Scribble on the portrait"
+    "scribble": "Scribble on the portrait",
+    "nickname": "(Duck).",
+    "release": "Release the ducks"
   },
   "projects": {
     "title": "Projects",

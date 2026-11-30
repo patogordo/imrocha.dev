@@ -10,6 +10,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 function scribble() {
   clearTimeout(timer);
   drawn.value = (drawn.value + 1) % (DOODLES + 1);
+  playSound(drawn.value ? "scribble" : "erase");
   if (drawn.value) timer = setTimeout(() => (drawn.value = 0), CLEAN_AFTER);
 }
 
@@ -36,7 +37,10 @@ onBeforeUnmount(() => clearTimeout(timer));
       </g>
     </TransitionGroup>
   </svg>
-  <button type="button" class="absolute inset-0 print:hidden" :aria-label="$t('hero.scribble')" @click="scribble" />
+  <button type="button" class="absolute inset-0 print:hidden" :aria-label="$t('hero.scribble')" @click="scribble">
+    <!-- Sits on the shoulder -->
+    <SiteEgg :cracks="drawn" class="absolute left-[77.5%] top-[65.6%] w-[5.2%] min-w-5 -rotate-6" />
+  </button>
 </template>
 
 <style lang="scss" scoped>
