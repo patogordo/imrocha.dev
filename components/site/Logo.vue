@@ -1,11 +1,11 @@
 <template>
-  <!-- Same drawing as public/logo.svg, inline so the pen can draw it on load -->
-  <svg viewBox="0 0 64 64" width="40" height="40" class="overflow-visible" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <g stroke="var(--ink)">
-      <path class="stroke" pathLength="1" d="M50 20.500C50 13 45 8 37.500 8 28 8 23 15.500 25 24c1 4.500-2 7-7 7-5 0-9-1-13-4-1 16 6 29 23 29h6c14 0 21-10 18-21-1-3.500-3-5.500-5-7" />
-      <path class="stroke" pathLength="1" style="--i: 1.400" d="M19 42c4 7 14 7.500 19.500 1" />
+  <!-- Same drawing as public/logo.svg, inline so it can be written on load. The previous one is assets/logos/duck.svg -->
+  <svg viewBox="6 2 54 60" width="36" height="40" class="overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="stroke" pathLength="1" stroke="var(--ink)" stroke-width="8.500" d="M33 54V27.300h12c9 0 9.500 14 0 14H34m8.500.5L53 54" />
+    <g class="pen">
+      <path fill="var(--ink)" d="M9 26a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v19l-4.900 12.800a1.700 1.700 0 0 1-3.200 0L9 45Z" />
+      <path stroke="var(--base-300)" stroke-width="2.200" d="M15.500 57V47" />
     </g>
-    <path fill="var(--primary-500)" d="M49 17.500c5 0 9.500 1.200 12.500 3-2.500 5-8 8.500-14.500 7.500 2-3 2.600-6.800 2-10.500Z" />
-    <circle cx="39.500" cy="18.500" r="2.800" fill="var(--ink)" />
+    <path class="stroke" pathLength="1" style="--i: 1.600" stroke="var(--primary-500)" stroke-width="5.500" d="m12.500 15 9-8" />
   </svg>
 </template>
