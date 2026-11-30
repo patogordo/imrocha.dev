@@ -19,9 +19,9 @@ const closeMenu = () => menu.value?.hidePopover();
       <nuxt-link
         to="/"
         :aria-label="$t('header.home')"
-        class="flex items-center gap-3 min-h-11 text-lg font-medium"
+        class="logo flex items-center gap-3 min-h-11 text-lg font-medium"
       >
-        <img src="/logo.svg" alt="" width="36" height="36" />
+        <SiteLogo />
         <span translate="no">Ícaro Rocha</span>
       </nuxt-link>
 

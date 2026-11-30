@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ícaro Rocha">
-  <rect width="64" height="64" rx="14" fill="#22272e"/>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#393f46" stroke-width="2"/>
-  <path d="M13 23h9v27h-9z" fill="#00e676"/>
-  <path d="M15 19l7-8h8l-7 8z" fill="#00e676"/>
-  <path fill="#9a76f1" fill-rule="evenodd" d="M27 23h16a8 8 0 0 1 8 8v3a8 8 0 0 1-5 7.4L51 50h-9.5l-4.2-8H36v8h-9zm9 7v5h5.5a1.5 1.5 0 0 0 1.5-1.5v-2a1.5 1.5 0 0 0-1.5-1.5z"/>
+  <rect width="64" height="64" rx="14" fill="#f6f2e8"/>
+  <g transform="translate(6.5 6) scale(.8)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#171b38" d="M50 20.500C50 13 45 8 37.500 8 28 8 23 15.500 25 24c1 4.500-2 7-7 7-5 0-9-1-13-4-1 16 6 29 23 29h6c14 0 21-10 18-21-1-3.500-3-5.500-5-7M19 42c4 7 14 7.500 19.500 1"/>
+    <path fill="#1f45c9" d="M49 17.500c5 0 9.500 1.200 12.500 3-2.500 5-8 8.500-14.500 7.500 2-3 2.600-6.800 2-10.500Z"/>
+    <circle cx="39.500" cy="18.500" r="3.100" fill="#171b38"/>
+  </g>
 </svg>
