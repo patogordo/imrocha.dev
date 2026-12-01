@@ -113,10 +113,6 @@
       "close": "Fechar"
     }
   },
-  "pen": {
-    "how": "Arraste para riscar a página.",
-    "leave": "Sair do modo caneta"
-  },
   "activity": {
     "title": "{total} contribuições no {sources} no último ano",
     "description": "Entre trabalho e projetos pessoais.",

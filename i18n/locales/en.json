@@ -113,10 +113,6 @@
       "close": "Close"
     }
   },
-  "pen": {
-    "how": "Drag to scribble on the page.",
-    "leave": "Leave pen mode"
-  },
   "activity": {
     "title": "{total} contributions on {sources} in the last year",
     "description": "Work and side projects together.",

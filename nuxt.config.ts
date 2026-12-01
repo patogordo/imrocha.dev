@@ -23,6 +23,9 @@ export default defineNuxtConfig({
     "@formkit/auto-animate/nuxt",
     "@nuxt/content",
   ],
+  // With the import map, a chunk keeps its name when only the CSS changes, but the old CSS is named inside it: who
+  // had it cached would load both after a deploy
+  experimental: { entryImportMap: false },
   // node:sqlite (Node 22.5+) instead of installing better-sqlite3
   content: {
     experimental: { sqliteConnector: "native" },

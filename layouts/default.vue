@@ -14,5 +14,4 @@
 
   <SiteFooter />
   <SiteFlock />
-  <SitePen />
 </template>
