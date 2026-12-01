@@ -8,7 +8,7 @@
 
   <SiteHeader />
 
-  <main id="content" tabindex="-1" class="pt-[4.5rem] outline-none print:!p-0">
+  <main id="content" tabindex="-1" class="pt-[4.5rem] focus-visible:outline-none print:!p-0">
     <slot />
   </main>
 
