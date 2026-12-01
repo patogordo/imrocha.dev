@@ -36,6 +36,28 @@
       "description": "Jogo de adivinhar bandeiras para o celular. Tem seis modos para jogar sozinho, partidas em tempo real com os amigos e um desafio diário com ranking.",
       "stack": "Nuxt, Nitro, MongoDB e WebSockets"
     },
+    "flags": {
+      "open": "Jogar uma palinha do Flaggle",
+      "title": "Palinha do Flaggle",
+      "close": "Fechar",
+      "round": "Bandeira {n} de {total}",
+      "alt": "Bandeira para adivinhar",
+      "misses": "{n} de {total} tentativas erradas",
+      "label": "Nome do país",
+      "suggestions": "Sugestões de países",
+      "empty": "Digite o nome de um país.",
+      "not-found": "Nenhum país com esse nome.",
+      "guess": "Chutar",
+      "give-up": "Desistir",
+      "right": "Isso! {name}.",
+      "wrong": "Era esta: {name}.",
+      "next": "Próxima bandeira",
+      "finish": "Ver o resultado",
+      "score": "{n} de {total}",
+      "done": "No Flaggle são 249 bandeiras, vários modos, desafio diário e partidas com os amigos.",
+      "again": "Jogar de novo",
+      "more": "Jogar mais no Flaggle"
+    },
     "rastro": {
       "description": "Mostra para onde vai o dinheiro de uma compra no cartão e quanto fica com o banco, a bandeira e a maquininha. Dá para antecipar, abrir um chargeback e conferir cada lançamento no razão.",
       "stack": "Nuxt, Nitro e TypeScript"
@@ -70,6 +92,10 @@
     "mobile": "Mobile",
     "payments": "Pagamentos",
     "miscellaneous": "Infra e testes",
+    "microservices": "Microsserviços",
+    "observability": "Observabilidade",
+    "rabbit": "Chamar o coelho",
+    "eyes": "Abrir os olhos",
     "receipt": {
       "open": "Passar o cartão na ISO 8583",
       "title": "Maquininha do Pato",
@@ -86,6 +112,10 @@
       "again": "Passar de novo",
       "close": "Fechar"
     }
+  },
+  "pen": {
+    "how": "Arraste para riscar a página.",
+    "leave": "Sair do modo caneta"
   },
   "activity": {
     "title": "{total} contribuições no {sources} no último ano",

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 // Real products carry their real icon; practices and standards use a generic one that explains them
-// `size` evens out the icons whose drawing has margin around it
-type Item = { name: string; icon: string; color?: string; size?: number };
+// `size` evens out the icons whose drawing has margin around it, and `label` is the key of a translated name
+type Item = { name: string; label?: string; icon: string; color?: string; size?: number; egg?: "receipt" | "rabbit" | "eyes" };
 
 const stacks: { name: string; items: Item[] }[] = [
   {
@@ -18,14 +18,14 @@ const stacks: { name: string; items: Item[] }[] = [
       { name: "PostgreSQL", icon: "logos:postgresql" },
       { name: "MongoDB", icon: "logos:mongodb-icon" },
       { name: "Redis", icon: "logos:redis" },
-      { name: "RabbitMQ", icon: "logos:rabbitmq-icon" },
+      { name: "RabbitMQ", icon: "logos:rabbitmq-icon", egg: "rabbit" },
       { name: "MQTT", icon: "simple-icons:mqtt", color: "#660066" },
       { name: "Docker", icon: "logos:docker-icon" },
       { name: "OpenAPI", icon: "logos:swagger" },
       { name: "Stripe", icon: "simple-icons:stripe", color: "#635bff" },
       { name: "RESTful", icon: "vscode-icons:file-type-rest", size: 24 },
       { name: "WebSockets", icon: "fluent-color:link-multiple-24", size: 25 },
-      { name: "Microservices", icon: "fluent-color:org-24", size: 26 },
+      { name: "Microservices", label: "microservices", icon: "fluent-color:org-24", size: 26 },
     ],
   },
   {
@@ -58,7 +58,7 @@ const stacks: { name: string; items: Item[] }[] = [
     items: [
       { name: "Pix", icon: "simple-icons:pix", color: "#23a094" },
       { name: "TEF", icon: "site:card-terminal", size: 24 },
-      { name: "ISO 8583", icon: "site:globe-check", size: 25, egg: true },
+      { name: "ISO 8583", icon: "site:globe-check", size: 25, egg: "receipt" },
       { name: "PCI DSS", icon: "fluent-color:shield-checkmark-24", size: 25 },
       { name: "SSL Pinning", icon: "fluent-color:lock-closed-24", size: 25 },
     ],
@@ -74,7 +74,7 @@ const stacks: { name: string; items: Item[] }[] = [
       { name: "Playwright", icon: "logos:playwright" },
       { name: "CI/CD", icon: "fluent-emoji-flat:infinity", size: 24 },
       { name: "GitHub Actions", icon: "devicon:githubactions" },
-      { name: "Observability", icon: "logos:opentelemetry-icon" },
+      { name: "Observability", label: "observability", icon: "logos:opentelemetry-icon", egg: "eyes" },
       { name: "Sentry", icon: "simple-icons:sentry", color: "#362d59" },
       { name: "TDD", icon: "fluent-emoji-flat:test-tube", size: 24 },
     ],
@@ -104,8 +104,10 @@ const stacks: { name: string; items: Item[] }[] = [
                   :style="item.color ? { color: item.color } : undefined"
                   aria-hidden="true"
                 />
-                <span translate="no">{{ item.name }}</span>
-                <SkillsReceipt v-if="item.egg" />
+                <span translate="no">{{ item.label ? $t(`skills.${item.label}`) : item.name }}</span>
+                <SkillsReceipt v-if="item.egg === 'receipt'" />
+                <SkillsRabbit v-else-if="item.egg === 'rabbit'" />
+                <SkillsEyes v-else-if="item.egg === 'eyes'" />
               </li>
             </ul>
           </dd>
@@ -114,3 +116,17 @@ const stacks: { name: string; items: Item[] }[] = [
     </div>
   </section>
 </template>
+
+<style lang="scss">
+// The button of an easter egg covers the whole <li>
+.tech .hatch {
+  display: grid;
+  margin-left: -0.125rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+  }
+}
+</style>

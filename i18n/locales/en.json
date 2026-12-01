@@ -36,6 +36,28 @@
       "description": "A flag guessing game for phones. It has six solo modes, real-time matches with friends and a daily challenge with a ranking.",
       "stack": "Nuxt, Nitro, MongoDB and WebSockets"
     },
+    "flags": {
+      "open": "Play a bit of Flaggle",
+      "title": "A taste of Flaggle",
+      "close": "Close",
+      "round": "Flag {n} of {total}",
+      "alt": "Flag to guess",
+      "misses": "{n} of {total} tries missed",
+      "label": "Country name",
+      "suggestions": "Country suggestions",
+      "empty": "Type the name of a country.",
+      "not-found": "No country with that name.",
+      "guess": "Guess",
+      "give-up": "Give up",
+      "right": "Yes! {name}.",
+      "wrong": "It was {name}.",
+      "next": "Next flag",
+      "finish": "See the result",
+      "score": "{n} of {total}",
+      "done": "Flaggle has 249 flags, several modes, a daily challenge and matches with friends.",
+      "again": "Play again",
+      "more": "Play more on Flaggle"
+    },
     "rastro": {
       "description": "Shows where the money from a card purchase goes and how much the bank, the card network and the acquirer keep. You can take an advance, open a chargeback and check every entry in the ledger.",
       "stack": "Nuxt, Nitro and TypeScript"
@@ -70,6 +92,10 @@
     "mobile": "Mobile",
     "payments": "Payments",
     "miscellaneous": "Infra and testing",
+    "microservices": "Microservices",
+    "observability": "Observability",
+    "rabbit": "Call the rabbit",
+    "eyes": "Open the eyes",
     "receipt": {
       "open": "Pay with ISO 8583",
       "title": "Duck's card machine",
@@ -86,6 +112,10 @@
       "again": "Pay again",
       "close": "Close"
     }
+  },
+  "pen": {
+    "how": "Drag to scribble on the page.",
+    "leave": "Leave pen mode"
   },
   "activity": {
     "title": "{total} contributions on {sources} in the last year",

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 // Easter egg on ISO 8583: a click prints a card machine receipt. Each try gets a worse answer (field 39)
-// and cracks the egg a bit more. The button covers the whole <li>, which has to be position: relative.
+// and cracks the egg a bit more.
 const ANSWERS = ["00", "51", "57"];
 
 const { locale } = useI18n();
@@ -56,17 +56,6 @@ function print() {
 </template>
 
 <style lang="scss" scoped>
-.hatch {
-  display: grid;
-  margin-left: -0.125rem;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -0.25rem;
-  }
-}
-
 .receipt {
   width: min(21rem, 100vw - 2rem);
   margin: auto;

@@ -90,7 +90,10 @@ const languages = (codes: string[]) => {
           </a>
 
           <div class="text" :class="index === 0 ? 'lg:col-span-4 max-lg:mt-6' : 'mt-6'" :style="{ '--i': 6 }">
-            <h3 class="text-[1.375rem] lg:text-[1.75rem] tracking-[-0.02em]" translate="no">{{ project.name }}</h3>
+            <div class="flex items-center gap-3">
+              <h3 class="text-[1.375rem] lg:text-[1.75rem] tracking-[-0.02em]" translate="no">{{ project.name }}</h3>
+              <ProjectsFlags v-if="project.id === 'flaggleversus'" />
+            </div>
             <p class="mt-3 max-w-[38rem] leading-relaxed">{{ $t(`projects.${project.id}.description`) }}</p>
             <p class="mt-3 text-sm text-muted">
               <template v-if="project.stack">{{ $t(`projects.${project.id}.stack`) }}. </template>{{ languages(project.languages) }}.
