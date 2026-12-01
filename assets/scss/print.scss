@@ -22,13 +22,15 @@
 
   // Markdown editor: print only the preview, at full length
   #{$root} .editor {
-    left: 0 !important;
-    transform: none !important;
+    position: static !important;
+    display: block !important;
     width: auto !important;
-    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
 
-    > .grid {
+    > .editor-panes {
       display: block !important;
+      height: auto !important;
       margin-top: 0 !important;
     }
   }
@@ -48,6 +50,36 @@
   #{$root} .prose-content {
     blockquote p {
       color: #444;
+    }
+
+    // What is closed on the screen is open on paper
+    .collapse-block::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+
+    .code-group [role="tabpanel"] {
+      display: block !important;
+    }
+
+    .code-group-tabs {
+      display: none;
+    }
+
+    .code-group .code-block-header {
+      position: static;
+
+      > span {
+        display: inline;
+      }
+    }
+
+    .mermaid-diagram {
+      break-inside: avoid;
+
+      svg {
+        max-height: 18cm;
+      }
     }
 
     .callout {

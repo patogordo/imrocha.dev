@@ -34,7 +34,8 @@ yarn dev
 | Destaque em amarelo no título | O trecho entre `*asteriscos*` em `hero.title` |
 | Projetos | `components/projects/Index.vue` e a imagem (1600 × 900) em `public/images` |
 | Tecnologias | `components/skills/Index.vue` e os ícones próprios em `assets/icons` |
-| Posts | `content/blog`, em Markdown |
+| Posts | `content/blog`, em Markdown. Os elementos (callout, CTA, abas, diagramas...) ficam em `components/content` e `assets/scss/prose.scss` |
+| Instruções para IA e exemplo do editor | `config/ai-instructions` e `config/editor-sample.md` |
 | Cores | `assets/scss/variables.scss` |
 | Animações | `assets/scss/motion.scss` |
 | Pato | `components/site/Pond.vue` |

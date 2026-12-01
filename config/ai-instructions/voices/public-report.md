@@ -7,7 +7,7 @@ O texto é a versão pública de uma auditoria, de um pen test ou de um incident
 - Não dê nenhum detalhe que ajude alguém a repetir o ataque: nada de rota, parâmetro, payload, trecho de código, versão de biblioteca, IP, porta, nome de servidor, de serviço interno ou de ferramenta interna.
 - Não cite nomes de empresas, clientes, parceiros ou fornecedores, a não ser que eu peça.
 - Para cada achado, diga só o que era possível fazer, a gravidade e a situação: corrigido, mitigado ou em andamento.
-- Sem blocos de código. A lista de achados vai numa tabela:
+- Sem blocos de código, diagramas de arquitetura, botões nem CTAs. A lista de achados vai numa tabela:
 
 | Achado | Gravidade | Situação |
 | ------ | --------- | -------- |

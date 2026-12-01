@@ -30,16 +30,45 @@ const readDraft = () => {
     return null;
   }
 };
+// The untouched sample is not a draft: whoever did not write anything gets the new one when it changes
 const saveDraft = (value: string) => {
   try {
-    localStorage.setItem(STORAGE_KEY, value);
+    if (value === sample) localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, value);
   } catch {}
 };
 
 const source = ref(readDraft() ?? sample);
 const parsed = shallowRef<MDCParserResult | null>(null);
 const parseError = ref(false);
-const tab = ref<"write" | "preview">("write");
+
+// Full screen: only the bar, the editor and the preview. Esc inside the editor belongs to it (it closes the search).
+const full = ref(false);
+useHead({ htmlAttrs: { class: () => (full.value ? "editor-full" : "") } });
+onKeyStroke("Escape", (event) => {
+  if (event.defaultPrevented || (event.target as HTMLElement)?.closest?.(".monaco-editor, [role=menu]")) return;
+  full.value = false;
+});
+
+// The bar in the middle: how much of the width is the editor. CSS keeps the minimum of each side.
+const MIN = 25;
+const MAX = 75;
+const split = useLocalStorage("imrocha:editor-split", 50);
+const panes = ref<HTMLElement>();
+const dragging = ref(false);
+const setSplit = (value: number) => {
+  split.value = Math.round(Math.min(MAX, Math.max(MIN, Number.isFinite(value) ? value : 50)));
+};
+setSplit(split.value);
+const startDrag = (event: PointerEvent) => {
+  (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+  dragging.value = true;
+};
+const drag = (event: PointerEvent) => {
+  if (!dragging.value || !panes.value) return;
+  const { left, width } = panes.value.getBoundingClientRect();
+  setSplit(((event.clientX - left) / width) * 100);
+};
 
 // Same parser and components as the published posts, so the preview matches the blog
 let run = 0;
@@ -97,11 +126,9 @@ const resetToSample = () => {
 
 <template>
   <!-- Wider than the rest of the site: breaks out of the layout padding -->
-  <section
-    class="editor relative left-1/2 -translate-x-1/2 w-[calc(100vw-2*var(--gut))] max-w-[1600px] py-10"
-  >
+  <section class="editor" :class="{ full }">
     <div class="print:hidden">
-      <div>
+      <div :class="full ? 'sr-only' : ''" :inert="full">
         <nuxt-link
           to="/blog"
           class="link inline-flex items-center gap-1 py-2.5"
@@ -113,7 +140,7 @@ const resetToSample = () => {
         <p>{{ $t("editor.description") }}</p>
       </div>
 
-      <div class="flex flex-wrap gap-2 mt-4">
+      <div class="max-lg:hidden flex flex-wrap gap-2" :class="full ? '' : 'mt-4'">
         <button
           type="button"
           class="action"
@@ -173,42 +200,60 @@ const resetToSample = () => {
           <Icon name="tabler:restore" size="18" />
           {{ $t("editor.reset") }}
         </button>
+        <button
+          type="button"
+          class="action"
+          :class="full ? 'ml-auto' : ''"
+          :aria-pressed="full"
+          @click="full = !full"
+        >
+          <Icon :name="full ? 'tabler:minimize' : 'tabler:maximize'" size="18" />
+          {{ $t(full ? "editor.exit-full" : "editor.full") }}
+        </button>
       </div>
     </div>
 
-    <div class="flex gap-2 mt-6 lg:hidden print:hidden" role="tablist">
-      <button
-        v-for="name in ['write', 'preview'] as const"
-        :key="name"
-        type="button"
-        role="tab"
-        :aria-selected="tab === name"
-        class="flex-1 min-h-11 text-sm font-medium rounded border transition-colors"
-        :class="
-          tab === name
-            ? 'border-ink bg-base-200'
-            : 'border-base-100'
-        "
-        @click="tab = name"
-      >
-        {{ $t(`editor.${name}`) }}
-      </button>
-    </div>
+    <p class="lg:hidden print:hidden flex items-start gap-3 mt-6 p-5 bg-base-200 rounded">
+      <Icon name="tabler:device-desktop" size="24" class="shrink-0 mt-0.5" />
+      {{ $t("editor.desktop-only") }}
+    </p>
 
-    <div class="grid lg:grid-cols-2 gap-6 mt-6">
-      <label class="print:hidden" :class="tab === 'preview' ? 'max-lg:hidden' : ''">
-        <span class="sr-only">{{ $t("editor.write") }}</span>
-        <textarea
-          v-model="source"
-          spellcheck="false"
-          :placeholder="$t('editor.placeholder')"
-          class="editor-input w-full h-[70vh] lg:h-[calc(100vh-24rem)] p-4 text-sm leading-6 rounded resize-none"
-        />
-      </label>
+    <div
+      ref="panes"
+      class="editor-panes"
+      :class="{ dragging }"
+      :style="{ '--split': `${split}%` }"
+    >
+      <EditorCode
+        v-model="source"
+        class="print:hidden"
+        :label="$t('editor.write')"
+        :placeholder="$t('editor.placeholder')"
+      />
 
       <div
-        class="editor-preview relative h-[70vh] lg:h-[calc(100vh-24rem)] overflow-y-auto p-6 border border-base-100 rounded"
-        :class="tab === 'write' ? 'max-lg:hidden' : ''"
+        class="editor-bar print:hidden"
+        role="separator"
+        tabindex="0"
+        aria-orientation="vertical"
+        :aria-label="$t('editor.resize')"
+        :title="$t('editor.resize-hint')"
+        :aria-valuenow="split"
+        :aria-valuemin="MIN"
+        :aria-valuemax="MAX"
+        @pointerdown.prevent="startDrag"
+        @pointermove="drag"
+        @pointerup="dragging = false"
+        @pointercancel="dragging = false"
+        @dblclick="setSplit(50)"
+        @keydown.left.prevent="setSplit(split - 2)"
+        @keydown.right.prevent="setSplit(split + 2)"
+        @keydown.home.prevent="setSplit(MIN)"
+        @keydown.end.prevent="setSplit(MAX)"
+      />
+
+      <div
+        class="editor-preview relative min-w-0 overflow-y-auto p-6 border border-base-100 rounded"
         aria-live="polite"
       >
         <p
@@ -258,12 +303,72 @@ const resetToSample = () => {
 </template>
 
 <style lang="scss" scoped>
-.editor-input {
-  background: var(--base-200);
+// Wider than the rest of the site: goes over the padding of the layout, without a transform (the menus of the editor
+// and the full screen are position: fixed)
+.editor {
+  --wide: min(100vw - 2 * var(--gut), 1600px);
+  width: var(--wide);
+  margin-inline: calc((100% - var(--wide)) / 2);
+  padding-block: 2.5rem;
+}
 
-  &,
-  &::placeholder {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+.editor-panes {
+  display: none;
+  grid-template-columns: minmax(20rem, calc(var(--split) - 0.75rem)) 1.5rem minmax(26rem, 1fr);
+  height: max(30rem, 100vh - 21rem);
+  margin-top: 1.5rem;
+
+  @media (min-width: 1024px) {
+    display: grid;
+  }
+
+  &.dragging {
+    cursor: col-resize;
+    user-select: none;
+  }
+}
+
+.editor-bar {
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - 1px);
+    width: 2px;
+    border-radius: 1px;
+    background: var(--base-100);
+    transition: background-color 0.15s;
+  }
+
+  &:hover::after,
+  .dragging > &::after {
+    background: var(--primary-500);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .editor.full {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: auto;
+    margin: 0;
+    padding: 0.75rem;
+    background: var(--base-300);
+
+    .editor-panes {
+      flex: 1;
+      min-height: 0;
+      height: auto;
+      margin: 0;
+    }
   }
 }
 </style>

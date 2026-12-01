@@ -81,6 +81,13 @@ label {
   @apply inline-flex items-center gap-2 min-h-11 px-4 text-sm font-medium border border-base-100 rounded transition-colors hover:border-ink;
 }
 
+// Markdown editor in full screen: the page behind it does not scroll
+@media screen and (min-width: 1024px) {
+  html.editor-full {
+    overflow: hidden;
+  }
+}
+
 @import "./motion.scss";
 @import "./print.scss";
 

@@ -81,7 +81,7 @@
     @apply line-through opacity-70;
   }
 
-  a:not(.code-block-copy) {
+  a:not(.code-block-copy, .btn-primary, .btn-secondary) {
     @apply text-primary-400 underline underline-offset-4 decoration-primary-800 transition-colors;
 
     &:hover {
@@ -169,6 +169,15 @@
     &,
     * {
       font-family: var(--mono);
+    }
+  }
+
+  // Mermaid (ProsePre com language "mermaid")
+  .mermaid-diagram {
+    @apply flex justify-center overflow-x-auto p-4;
+
+    svg {
+      @apply max-w-full h-auto;
     }
   }
 

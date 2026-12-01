@@ -145,6 +145,9 @@
     "quack": "QUÁ!"
   },
   "blog": {
+    "sponsored": "Link de indicação",
+    "zoom": "Ampliar a imagem: {name}",
+    "close": "Fechar",
     "title": "Blog",
     "description": "O que aprendo nos meus projetos e no trabalho, quase sempre sobre back-end, Nuxt e Nitro.",
     "empty": "Nenhum post por enquanto.",
@@ -166,7 +169,6 @@
     "title": "Editor de Markdown",
     "description": "Escreva em Markdown e veja na hora como o post fica no blog. O rascunho fica salvo neste navegador.",
     "write": "Escrever",
-    "preview": "Visualizar",
     "copy-ai": "Copiar instruções para IA",
     "copied-ai": "Instruções copiadas",
     "reset": "Restaurar exemplo",
@@ -174,6 +176,11 @@
     "parse-error": "Não deu para ler o frontmatter. Confira a sintaxe entre os dois ---.",
     "empty": "Escreva algo à esquerda para ver a prévia.",
     "placeholder": "Escreva seu post em Markdown…",
+    "full": "Tela cheia",
+    "exit-full": "Sair da tela cheia",
+    "desktop-only": "O editor ainda não funciona no celular. Abra esta página num computador para escrever.",
+    "resize": "Largura do editor",
+    "resize-hint": "Arraste para mudar a largura. Clique duplo volta ao meio.",
     "voice-hint": "Escolha a voz do texto. As regras de formato vão junto em todas.",
     "unclosed-fence": "Tem um bloco de código sem fechamento. Cada bloco precisa de uma linha com ``` no fim, antes do texto seguinte.",
     "voices": {

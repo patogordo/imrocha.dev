@@ -23,6 +23,14 @@ export default defineNuxtConfig({
     "@formkit/auto-animate/nuxt",
     "@nuxt/content",
   ],
+  hooks: {
+    // Nuxt Content keeps only the components used in a post: the editor previews all of them
+    "components:extend"(components) {
+      for (const component of components) {
+        if (component.filePath.includes("/components/content/")) component.global = true;
+      }
+    },
+  },
   // With the import map, a chunk keeps its name when only the CSS changes, but the old CSS is named inside it: who
   // had it cached would load both after a deploy
   experimental: { entryImportMap: false },
@@ -33,7 +41,10 @@ export default defineNuxtConfig({
       markdown: {
         highlight: {
           theme: "one-dark-pro",
-          langs: ["ts", "js", "json", "bash", "vue", "dockerfile", "yaml"],
+          langs: [
+            "ts", "js", "tsx", "vue", "html", "css", "scss", "json", "yaml", "ini", "xml", "md",
+            "bash", "dockerfile", "sql", "graphql", "http", "diff", "python", "kotlin", "java", "php", "go",
+          ],
         },
       },
     },

@@ -19,6 +19,8 @@
     "@vee-validate/zod": "^4.15.1",
     "@vueuse/components": "^15.0.0",
     "i18next": "^26.7.1",
+    "mermaid": "11",
+    "monaco-editor": "0.55.1",
     "nodemailer": "^10.3.1",
     "nuxt": "^4.6.4",
     "sass": "^1.107.1",
