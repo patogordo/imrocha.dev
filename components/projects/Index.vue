@@ -23,7 +23,7 @@ const projects: { id: string; name: string; image: string; languages: string[]; 
     name: "Easy Finance",
     image: "/images/easyfinance-preview.jpg",
     languages: ["pt"],
-    url: "https://easyfinance-app.vercel.app",
+    url: "https://easyfinance.imrocha.dev",
     stack: true,
   },
   {
