@@ -28,6 +28,10 @@
     "source": "Ver o código",
     "source-of": "Ver o código do {name}",
     "languages": "Em {list}",
+    "reinvisto": {
+      "description": "Carteira de investimentos para quem aporta todo mês: rentabilidade, metas e quanto comprar de cada ativo. Proventos e desdobramentos entram sozinhos, e dá para lançar tudo conversando com o seu assistente de IA.",
+      "stack": "Nuxt, MongoDB, Ably e MCP"
+    },
     "flaggleversus": {
       "description": "Jogo de adivinhar bandeiras para o celular. Tem seis modos para jogar sozinho, partidas em tempo real com os amigos e um desafio diário com ranking.",
       "stack": "Nuxt, Nitro, MongoDB e WebSockets"
@@ -35,10 +39,6 @@
     "rastro": {
       "description": "Mostra para onde vai o dinheiro de uma compra no cartão e quanto fica com o banco, a bandeira e a maquininha. Dá para antecipar, abrir um chargeback e conferir cada lançamento no razão.",
       "stack": "Nuxt, Nitro e TypeScript"
-    },
-    "tonebook": {
-      "description": "Manda o timbre de músicas conhecidas para a pedaleira LIVTRA NanoCore, direto do navegador. Descobri os comandos SysEx por engenharia reversa.",
-      "stack": "Web MIDI"
     },
     "easyfinance": {
       "description": "Finanças pessoais no Android e no navegador: orçamentos, metas, saldo previsto do mês e importação do extrato em OFX. O app e a API ficam no mesmo projeto.",

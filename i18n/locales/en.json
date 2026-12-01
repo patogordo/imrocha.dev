@@ -28,6 +28,10 @@
     "source": "See the code",
     "source-of": "See the {name} code",
     "languages": "In {list}",
+    "reinvisto": {
+      "description": "Investment portfolio for people who invest every month: returns, goals and how much of each asset to buy. Dividends and splits come in by themselves, and you can record everything by talking to your AI assistant.",
+      "stack": "Nuxt, MongoDB, Ably and MCP"
+    },
     "flaggleversus": {
       "description": "A flag guessing game for phones. It has six solo modes, real-time matches with friends and a daily challenge with a ranking.",
       "stack": "Nuxt, Nitro, MongoDB and WebSockets"
@@ -35,10 +39,6 @@
     "rastro": {
       "description": "Shows where the money from a card purchase goes and how much the bank, the card network and the acquirer keep. You can take an advance, open a chargeback and check every entry in the ledger.",
       "stack": "Nuxt, Nitro and TypeScript"
-    },
-    "tonebook": {
-      "description": "Sends the tones of well-known songs to the LIVTRA NanoCore pedal, straight from the browser. I reverse engineered its SysEx commands.",
-      "stack": "Web MIDI"
     },
     "easyfinance": {
       "description": "Personal finance on Android and the web: budgets, goals, the month's expected balance and OFX statement import. The app and the API live in one project.",

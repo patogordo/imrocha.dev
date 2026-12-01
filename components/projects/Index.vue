@@ -1,13 +1,13 @@
 <script setup lang="ts">
 const { t, locale } = useI18n();
 
-const projects = [
+const projects: { id: string; name: string; image: string; languages: string[]; url: string; source?: string; stack?: boolean }[] = [
   {
-    id: "flaggleversus",
-    name: "Flaggle Versus",
-    image: "/images/flaggleversus-preview.jpg",
-    languages: ["pt", "en", "es"],
-    url: "https://flaggle.me",
+    id: "reinvisto",
+    name: "Reinvisto",
+    image: "/images/reinvisto-preview.jpg",
+    languages: ["pt"],
+    url: "https://reinvisto.imrocha.dev",
     stack: true,
   },
   {
@@ -27,12 +27,11 @@ const projects = [
     stack: true,
   },
   {
-    id: "tonebook",
-    name: "Tonebook",
-    image: "/images/tonebook-preview.jpg",
-    languages: ["pt"],
-    source: "https://github.com/patogordo/Tonebook",
-    url: "https://patogordo.github.io/Tonebook/",
+    id: "flaggleversus",
+    name: "Flaggle Versus",
+    image: "/images/flaggleversus-preview.jpg",
+    languages: ["pt", "en", "es"],
+    url: "https://flaggle.me",
     stack: true,
   },
   {
@@ -43,6 +42,7 @@ const projects = [
     url: "https://pontodigital.me",
   },
   // Hidden for now: RocketLaunches (https://rocketlaunches.app, source https://github.com/rocket-launches)
+  // and Tonebook (https://patogordo.github.io/Tonebook/, source https://github.com/patogordo/Tonebook)
 ];
 
 // "Em português, inglês e espanhol" / "In Portuguese, English and Spanish"
