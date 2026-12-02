@@ -1,12 +1,29 @@
 <script setup lang="ts">
+import type { LangCode } from "~/composables/useLang";
+
 const route = useRoute();
-const { locale } = useI18n();
+const { locale, setLocale } = useI18n();
 
-const { data: page } = await useAsyncData("page-" + route.path, () =>
-  queryCollection("content").path(route.path).first(),
-);
+// A translation is opened at the address of the original, in its language
+if (route.path.startsWith("/en/")) {
+  await setLocale("en");
+  await navigateTo({ path: route.path.slice(3), query: { ...route.query, lang: "en" } }, { replace: true, redirectCode: 301 });
+}
 
-if (!page.value) {
+const { data: versions } = await useAsyncData("page-" + route.path, async () => {
+  const [original, english] = await Promise.all([
+    queryCollection("content").path(route.path).first(),
+    route.path.startsWith("/blog/") ? queryCollection("content").path(`/en${route.path}`).first() : null,
+  ]);
+  return { original, english };
+});
+const page = computed(() => (locale.value === "en" && versions.value?.english) || versions.value?.original || null);
+const langs = computed<LangCode[]>(() => (versions.value?.english ? ["pt", "en"] : ["pt"]));
+// The translation can leave out the cover: it is the same picture
+const cover = computed(() => (page.value?.image ? page.value : versions.value?.original));
+const onlyPt = computed(() => locale.value === "en" && !versions.value?.english);
+
+if (!versions.value?.original) {
   throw createError({
     statusCode: 404,
     statusMessage: "Page not found",
@@ -34,7 +51,7 @@ const copyMarkdown = () =>
 </script>
 
 <template>
-  <article v-if="page" class="w-[min(100%-2*var(--gut),46rem)] mx-auto pt-6 pb-16 lg:pb-28 print:!w-full print:!p-0">
+  <article v-if="page" :lang="page === versions?.english ? 'en' : 'pt-BR'" class="w-[min(100%-2*var(--gut),46rem)] mx-auto pt-6 pb-16 lg:pb-28 print:!w-full print:!p-0">
     <!-- Back and the two actions share one row; the actions are icons, with the name for screen readers and on hover -->
     <div class="flex items-center justify-between gap-3 print:hidden">
       <nuxt-link
@@ -77,12 +94,14 @@ const copyMarkdown = () =>
     >
       <time :datetime="page.date">{{ date }}</time>
       <BlogTag v-for="tag in page.tags" :key="tag" :tag="tag" />
+      <BlogLangs v-if="route.path.startsWith('/blog/')" :langs="langs" small class="print:hidden" />
     </div>
+    <p v-if="onlyPt" class="mt-2 text-sm text-muted print:hidden" lang="en">{{ $t("blog.only-pt") }}</p>
 
     <img
-      v-if="page.image"
-      :src="page.image"
-      :alt="page.imageAlt ?? ''"
+      v-if="cover?.image"
+      :src="cover.image"
+      :alt="cover.imageAlt ?? ''"
       width="1200"
       height="630"
       class="cover mt-6"

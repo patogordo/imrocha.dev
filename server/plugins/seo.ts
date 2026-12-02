@@ -12,6 +12,8 @@ type Seo = {
   path: string;
   type: "website" | "article";
   jsonLd: Record<string, unknown>;
+  /** Languages of a translated post, for hreflang */
+  alternates?: Lang[];
   /** The post's own image (frontmatter `image`); without it, the one of the site */
   image?: { url: string; alt: string };
 };
@@ -104,16 +106,22 @@ async function buildSeo(event: H3Event): Promise<Seo> {
   }
 
   if (path.startsWith("/blog/")) {
-    const post = await queryCollection(event, "content")
-      .path(path)
-      .select("title", "description", "date", "image", "imageAlt")
-      .first()
-      .catch(() => null);
-    if (post) {
+    const find = (at: string) =>
+      queryCollection(event, "content")
+        .path(at)
+        .select("title", "description", "date", "image", "imageAlt")
+        .first()
+        .catch(() => null);
+    // Posts are written in Portuguese; the English one, when it exists, is at /en/blog/...
+    const [original, english] = await Promise.all([find(path), find(`/en${path}`)]);
+    const post = lang === "en" && english ? { ...english, image: english.image ?? original?.image, imageAlt: english.imageAlt ?? original?.imageAlt } : original;
+    if (post && original) {
+      const postLang: Lang = post === original ? "pt" : "en";
       const image = post.image ? { url: new URL(post.image, SITE).href, alt: post.imageAlt || post.title } : undefined;
       return {
         image,
-        lang: "pt", // posts are written in Portuguese
+        lang: postLang,
+        alternates: english ? ["pt", "en"] : undefined,
         title: `${post.title} · Ícaro Rocha`,
         description: post.description,
         path,
@@ -124,7 +132,7 @@ async function buildSeo(event: H3Event): Promise<Seo> {
           headline: post.title,
           description: post.description,
           datePublished: post.date,
-          inLanguage: "pt-BR",
+          inLanguage: postLang === "pt" ? "pt-BR" : "en",
           author: PERSON,
           url: `${SITE}${path}`,
           ...(image ? { image: image.url } : {}),
@@ -173,7 +181,9 @@ function seoTags(seo: Seo, asked?: Lang) {
   return [
     `<title>${esc(seo.title)}</title>`,
     meta("name", "description", seo.description),
-    `<link rel="canonical" href="${esc(url)}">`,
+    // A translated post: each language at its own address, so search engines show the right one
+    `<link rel="canonical" href="${esc(seo.alternates ? `${url}?lang=${seo.lang}` : url)}">`,
+    ...(seo.alternates ?? []).map((l) => `<link rel="alternate" hreflang="${l === "pt" ? "pt-BR" : "en"}" href="${esc(`${url}?lang=${l}`)}">`),
     meta("property", "og:site_name", "Ícaro Rocha"),
     meta("property", "og:type", seo.type),
     meta("property", "og:locale", seo.lang === "pt" ? "pt_BR" : "en_US"),

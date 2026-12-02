@@ -3,19 +3,9 @@ import i18next from "i18next";
 import { makeZodI18nMap } from "zod-i18n-map";
 import v from "~/config/validate";
 
-const { locale, setLocale } = useI18n();
-const route = useRoute();
-const router = useRouter();
-
-const languages = [
-  { code: "pt", name: "Português", flag: "circle-flags:br" },
-  { code: "en", name: "English", flag: "circle-flags:us" },
-] as const;
-
-async function pick(code: (typeof languages)[number]["code"]) {
-  await setLocale(code);
-  await router.replace({ query: { ...route.query, lang: code }, hash: route.hash });
-}
+const { locale } = useI18n();
+const { pick } = useLang();
+const languages = LANGUAGES;
 
 watch(
   locale,

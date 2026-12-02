@@ -4,17 +4,7 @@ const { t } = useI18n();
 
 const tag = computed(() => String(route.params.tag));
 
-// Tags are stored as a JSON array, so match the quoted value
-const { data: posts } = await useAsyncData(
-  () => `blog-tag-${tag.value}`,
-  () =>
-    queryCollection("content")
-      .where("path", "LIKE", "/blog/%")
-      .where("tags", "LIKE", `%"${tag.value}"%`)
-      .order("date", "DESC")
-      .select("path", "title", "description", "date", "tags")
-      .all(),
-);
+const posts = usePosts("blog-tag", tag);
 
 useHead({ title: () => `#${tag.value} · ${t("blog.title")} · Ícaro Rocha` });
 </script>

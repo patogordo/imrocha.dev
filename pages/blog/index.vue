@@ -1,13 +1,7 @@
 <script lang="ts" setup>
 const { t } = useI18n();
 
-const { data: posts } = await useAsyncData("blog-posts", () =>
-  queryCollection("content")
-    .where("path", "LIKE", "/blog/%")
-    .order("date", "DESC")
-    .select("path", "title", "description", "date", "tags")
-    .all(),
-);
+const posts = usePosts("blog-posts");
 
 useHead({ title: () => `${t("blog.title")} · Ícaro Rocha` });
 </script>
