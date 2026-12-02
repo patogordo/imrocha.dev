@@ -2,6 +2,7 @@
 import type { MDCParserResult } from "@nuxtjs/mdc";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/vue";
 import sample from "~/config/editor-sample.md?raw";
+import type { Version } from "~/components/editor/History.client.vue";
 import aiBase from "~/config/ai-instructions/base.md?raw";
 import firstPerson from "~/config/ai-instructions/voices/first-person.md?raw";
 import story from "~/config/ai-instructions/voices/story.md?raw";
@@ -39,6 +40,45 @@ const saveDraft = (value: string) => {
 };
 
 const source = ref(readDraft() ?? sample);
+
+// Versions: one every few minutes of writing, and one before the text is replaced (sample or old version)
+const HISTORY_KEY = "imrocha:editor-history";
+const HISTORY_MAX = 40;
+const HISTORY_EVERY = 3 * 60_000;
+const readHistory = (): Version[] => {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? "[]");
+    return Array.isArray(value) ? value.filter((v) => typeof v?.at === "number" && typeof v?.text === "string") : [];
+  } catch {
+    return [];
+  }
+};
+const versions = ref<Version[]>(readHistory());
+const keep = (text: string, force = false) => {
+  const last = versions.value.at(-1);
+  if (!text.trim() || text === sample || last?.text === text) return;
+  if (!force && last && Date.now() - last.at < HISTORY_EVERY) return;
+  const next = [...versions.value, { at: Date.now(), text }];
+  // When the browser is out of room, drop the oldest until it fits
+  while (next.length) {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(next.slice(-HISTORY_MAX)));
+      break;
+    } catch {
+      next.shift();
+      if (!next.length) return;
+    }
+  }
+  versions.value = next.slice(-HISTORY_MAX);
+};
+const history = ref<{ show: () => void }>();
+const code = ref<{ run: (action: "undo" | "redo") => void; focus: () => void }>();
+// Ctrl+Z right after goes back to the text of before: the focus goes to the editor once the dialog lets it go
+const restoreVersion = (text: string) => {
+  keep(source.value, true);
+  source.value = text;
+  setTimeout(() => code.value?.focus(), 50);
+};
 const parsed = shallowRef<MDCParserResult | null>(null);
 const parseError = ref(false);
 
@@ -77,6 +117,7 @@ watchDebounced(
   async (markdown) => {
     const id = ++run;
     saveDraft(markdown);
+    keep(markdown);
     try {
       const { parseMarkdown } = await import("@nuxtjs/mdc/runtime");
       const result = await parseMarkdown(markdown);
@@ -119,6 +160,7 @@ const copyInstructions = (voice: (typeof voices)[number]) =>
 
 const resetToSample = () => {
   if (source.value === sample || window.confirm(t("editor.reset-confirm"))) {
+    keep(source.value, true);
     source.value = sample;
   }
 };
@@ -196,6 +238,18 @@ const resetToSample = () => {
           <Icon name="tabler:file-type-pdf" size="18" />
           {{ $t("blog.export-pdf") }}
         </button>
+        <button type="button" class="action" :title="$t('editor.undo-keys')" @click="code?.run('undo')">
+          <Icon name="tabler:arrow-back-up" size="18" />
+          {{ $t("editor.undo") }}
+        </button>
+        <button type="button" class="action" :title="$t('editor.redo-keys')" @click="code?.run('redo')">
+          <Icon name="tabler:arrow-forward-up" size="18" />
+          {{ $t("editor.redo") }}
+        </button>
+        <button type="button" class="action" @click="history?.show()">
+          <Icon name="tabler:history" size="18" />
+          {{ $t("editor.history") }}
+        </button>
         <button type="button" class="action" @click="resetToSample">
           <Icon name="tabler:restore" size="18" />
           {{ $t("editor.reset") }}
@@ -225,6 +279,7 @@ const resetToSample = () => {
       :style="{ '--split': `${split}%` }"
     >
       <EditorCode
+        ref="code"
         v-model="source"
         class="print:hidden"
         :label="$t('editor.write')"
@@ -289,6 +344,12 @@ const resetToSample = () => {
           </span>
         </div>
 
+        <img
+          v-if="parsed?.data?.image"
+          :src="String(parsed.data.image)"
+          :alt="String(parsed.data.imageAlt ?? '')"
+          class="w-full h-auto aspect-[1200/630] object-cover mt-8 rounded border border-base-100"
+        />
         <!-- Same renderer as the posts, so ::alert and the custom Prose components resolve -->
         <ContentRenderer
           v-if="parsed"
@@ -299,6 +360,7 @@ const resetToSample = () => {
         <p v-if="!source.trim()" class="text-sm">{{ $t("editor.empty") }}</p>
       </div>
     </div>
+    <EditorHistory ref="history" :versions="versions" :current="source" @restore="restoreVersion" />
   </section>
 </template>
 

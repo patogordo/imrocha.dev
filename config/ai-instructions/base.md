@@ -54,9 +54,12 @@ title: "Título em sentence case, sem ponto final"
 description: "Uma ou duas frases, até 160 caracteres. Aparece no Google e nas prévias de link."
 date: "AAAA-MM-DD"
 tags: [nitro, backend]
+image: "/images/pasta-do-post/capa.jpg"
+imageAlt: "O que a imagem mostra, para quem não vê"
 ---
 ```
 
+- `image` e `imageAlt` são opcionais: a capa aparece embaixo do título e é a imagem da prévia do link (WhatsApp, LinkedIn). Use 1200 × 630 e só imagem que eu passar.
 - `tags`: de 2 a 5, em minúsculas, sem acento e sem espaço (use hífen).
 - Não escreva `# Título` no corpo. O título já vem do frontmatter.
 - Logo depois do frontmatter, um TL;DR com 3 a 5 tópicos curtos (formato abaixo).
@@ -138,6 +141,7 @@ Uma frase dizendo o que a pessoa encontra lá.
 ```
 
 - `image` é opcional. `variant="light"` é a versão discreta, para o meio do texto; a padrão, escura, é para o fim.
+- A versão escura tem água e um pato embaixo. `no-duck` tira o pato e deixa a água.
 - Link de indicação ou patrocinado leva `sponsored` e, em `note`, o que o autor ganha com ele: `note="Se você se cadastrar por este link, eu ganho um presentinho."`. Vale para qualquer link de indicação do texto: conte numa nota de rodapé.
 - No máximo dois por post, e só com links que eu passar. Não use no relatório público.
 

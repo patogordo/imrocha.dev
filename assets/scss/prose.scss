@@ -121,8 +121,10 @@
   }
 
   // Lines marked with {1,3-5} in the code block
+  // A block (the line break of the line is inside it), as wide as the longest line when the code scrolls
   .line.highlight {
-    display: inline-block;
+    display: block;
+    width: fit-content;
     min-width: 100%;
     background: rgb(255 255 255 / 9%);
     box-shadow: -1rem 0 0 rgb(255 255 255 / 9%), 1rem 0 0 rgb(255 255 255 / 9%);

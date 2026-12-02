@@ -28,42 +28,8 @@ const onGone = (fn: () => void) => cleanups.push(fn);
 
 async function load() {
   try {
-    const [monaco, { default: EditorWorker }] = await Promise.all([
-      import("monaco-editor/esm/vs/editor/edcore.main.js") as Promise<typeof import("monaco-editor")>,
-      import("monaco-editor/esm/vs/editor/editor.worker.js?worker"),
-      import("monaco-editor/esm/vs/basic-languages/markdown/markdown.contribution.js"),
-    ]);
+    const monaco = await loadMonaco();
     if (gone || !box.value) return;
-    self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
-
-    monaco.editor.defineTheme("paper", {
-      base: "vs",
-      inherit: true,
-      rules: [
-        { token: "keyword", foreground: "1f45c9", fontStyle: "bold" },
-        { token: "string", foreground: "7a3b00" },
-        { token: "string.link", foreground: "1f45c9" },
-        { token: "variable", foreground: "6b2fa0" },
-        { token: "comment", foreground: "4f5464" },
-      ],
-      colors: {
-        "editor.background": "#ece6d7",
-        "editor.foreground": "#171b38",
-        "editorLineNumber.foreground": "#6b6757",
-        "editorLineNumber.activeForeground": "#171b38",
-        "editor.lineHighlightBackground": "#e3dcc9",
-        "editor.lineHighlightBorder": "#00000000",
-        "editorCursor.foreground": "#1f45c9",
-        "editor.selectionBackground": "#1f45c93d",
-        "editor.inactiveSelectionBackground": "#1f45c922",
-        "editorWidget.background": "#f6f2e8",
-        "editorWidget.border": "#171b38",
-        "quickInput.background": "#f6f2e8",
-        "menu.background": "#f6f2e8",
-        "menu.foreground": "#171b38",
-        focusBorder: "#1f45c9",
-      },
-    });
 
     editor = monaco.editor.create(box.value, {
       value: model.value,
@@ -107,6 +73,8 @@ async function load() {
     editor.addCommand(CtrlCmd | monaco.KeyCode.KeyI, wrap("*"));
     // The draft saves by itself: this only keeps the browser from saving the page
     editor.addCommand(CtrlCmd | monaco.KeyCode.KeyS, () => {});
+    // Redo also with Ctrl+Y on the Mac, as on Windows
+    editor.addCommand(CtrlCmd | monaco.KeyCode.KeyY, () => editor!.trigger("keyboard", "redo", null));
 
     void document.fonts.load('14px "JetBrains Mono"').then(() => !gone && monaco.editor.remeasureFonts());
     ready.value = true;
@@ -124,6 +92,14 @@ watch(model, (value) => {
   editor.pushUndoStop();
   editor.setScrollTop(0);
 });
+
+// The undo and redo buttons of the bar
+const run = (action: "undo" | "redo") => {
+  editor?.focus();
+  editor?.trigger("toolbar", action, null);
+};
+const focus = () => editor?.focus();
+defineExpose({ run, focus });
 
 onBeforeUnmount(() => {
   gone = true;

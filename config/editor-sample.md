@@ -3,6 +3,8 @@ title: "Tudo que dá para usar num post"
 description: "Um post de teste com todos os elementos que o blog sabe mostrar."
 date: "2026-12-01"
 tags: [exemplo, markdown]
+image: "/images/reinvisto/capa.jpg"
+imageAlt: "A capa do post: aparece embaixo do título e na prévia do link"
 ---
 
 ::alert{type="success" title="TL;DR"}
@@ -247,6 +249,10 @@ A versão escura é para o fim do post.
 
 ::cta{title="Com imagem e as cores da marca" button="Abrir o Reinvisto" to="https://reinvisto.imrocha.dev" image="/images/reinvisto/logo.png" background="#1f5c3f" text="#f6f0e1" button-color="#f2b824" button-text="#171b38" button-hover="#ffffff" button-hover-text="#1f5c3f" button-click="#b7d77a"}
 Fundo, texto e botão aceitam HEX.
+::
+
+::cta{title="Colorido, sem o pato" button="Abrir o blog" to="/blog" background="#1f45c9" button-color="#f2b824" no-duck}
+Com `no-duck`, fica só a água.
 ::
 
 ::cta{title="Link de indicação" button="Conhecer" to="https://exemplo.com" variant="light" sponsored note="Se você se cadastrar por este link, eu ganho um presentinho."}

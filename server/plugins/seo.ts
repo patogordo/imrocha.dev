@@ -12,6 +12,8 @@ type Seo = {
   path: string;
   type: "website" | "article";
   jsonLd: Record<string, unknown>;
+  /** The post's own image (frontmatter `image`); without it, the one of the site */
+  image?: { url: string; alt: string };
 };
 
 const SITE = "https://imrocha.dev";
@@ -104,11 +106,13 @@ async function buildSeo(event: H3Event): Promise<Seo> {
   if (path.startsWith("/blog/")) {
     const post = await queryCollection(event, "content")
       .path(path)
-      .select("title", "description", "date")
+      .select("title", "description", "date", "image", "imageAlt")
       .first()
       .catch(() => null);
     if (post) {
+      const image = post.image ? { url: new URL(post.image, SITE).href, alt: post.imageAlt || post.title } : undefined;
       return {
+        image,
         lang: "pt", // posts are written in Portuguese
         title: `${post.title} · Ícaro Rocha`,
         description: post.description,
@@ -123,6 +127,7 @@ async function buildSeo(event: H3Event): Promise<Seo> {
           inLanguage: "pt-BR",
           author: PERSON,
           url: `${SITE}${path}`,
+          ...(image ? { image: image.url } : {}),
         },
       };
     }
@@ -159,8 +164,9 @@ function esc(value: string) {
 
 function seoTags(seo: Seo, asked?: Lang) {
   const url = `${SITE}${seo.path === "/" ? "/" : seo.path}`;
-  const image = `${SITE}/og/${seo.lang}.jpg`;
-  const imageAlt = TEXT[seo.lang].imageAlt;
+  const image = seo.image?.url ?? `${SITE}/og/${seo.lang}.jpg`;
+  const imageAlt = seo.image?.alt ?? TEXT[seo.lang].imageAlt;
+  const type = /\.png$/i.test(image) ? "image/png" : /\.webp$/i.test(image) ? "image/webp" : "image/jpeg";
   const meta = (attr: "name" | "property", key: string, content: string) =>
     `<meta ${attr}="${key}" content="${esc(content)}">`;
 
@@ -176,7 +182,7 @@ function seoTags(seo: Seo, asked?: Lang) {
     // Scrapers read this address again, so the language asked for goes along
     meta("property", "og:url", asked ? `${url}?lang=${asked}` : url),
     meta("property", "og:image", image),
-    meta("property", "og:image:type", "image/jpeg"),
+    meta("property", "og:image:type", type),
     meta("property", "og:image:width", "1200"),
     meta("property", "og:image:height", "630"),
     meta("property", "og:image:alt", imageAlt),

@@ -3,6 +3,8 @@ title: "Como o Reinvisto nasceu de dois sistemas que eu já usava"
 description: "Eu aportava pelo Diagrama do Cerrado e acompanhava a carteira no Investidor10. Conto como juntei os dois no Reinvisto, do cálculo aos proventos."
 date: "2026-12-01"
 tags: [reinvisto, investimentos, nuxt, typescript]
+image: "/images/reinvisto/capa.jpg"
+imageAlt: "Capa do post: o título ao lado do resumo de uma carteira fictícia no Reinvisto"
 ---
 
 ::alert{type="success" title="TL;DR"}

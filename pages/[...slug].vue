@@ -34,41 +34,83 @@ const copyMarkdown = () =>
 </script>
 
 <template>
-  <article v-if="page" class="w-[min(100%-2*var(--gut),46rem)] mx-auto pt-10 pb-16 lg:pb-28 print:!w-full print:!p-0">
-    <nuxt-link
-      v-if="route.path.startsWith('/blog/')"
-      to="/blog"
-      class="link inline-flex items-center gap-1 py-2.5 print:hidden"
-    >
-      <Icon name="tabler:arrow-left" size="16" />
-      {{ $t("blog.back") }}
-    </nuxt-link>
+  <article v-if="page" class="w-[min(100%-2*var(--gut),46rem)] mx-auto pt-6 pb-16 lg:pb-28 print:!w-full print:!p-0">
+    <!-- Back and the two actions share one row; the actions are icons, with the name for screen readers and on hover -->
+    <div class="flex items-center justify-between gap-3 print:hidden">
+      <nuxt-link
+        v-if="route.path.startsWith('/blog/')"
+        to="/blog"
+        class="link inline-flex items-center gap-1 py-2.5"
+      >
+        <Icon name="tabler:arrow-left" size="16" />
+        {{ $t("blog.back") }}
+      </nuxt-link>
+      <div class="flex gap-2 ml-auto">
+        <button
+          type="button"
+          class="icon-action"
+          :aria-label="$t(copied ? 'blog.copied-markdown' : 'blog.copy-markdown')"
+          :title="$t(copied ? 'blog.copied-markdown' : 'blog.copy-markdown')"
+          @click="copyMarkdown"
+        >
+          <Icon :name="copied ? 'tabler:check' : 'tabler:markdown'" size="20" />
+        </button>
+        <button
+          type="button"
+          class="icon-action"
+          :aria-label="$t('blog.export-pdf')"
+          :title="$t('blog.export-pdf')"
+          @click="exportPdf()"
+        >
+          <Icon name="tabler:file-type-pdf" size="20" />
+        </button>
+      </div>
+    </div>
 
-    <h1 class="title mt-6">
+    <h1 class="title mt-3">
       {{ page.title }}
     </h1>
 
     <div
       v-if="date"
-      class="flex flex-wrap items-center gap-x-5 mt-4 text-sm text-muted"
+      class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-sm text-muted"
     >
       <time :datetime="page.date">{{ date }}</time>
       <BlogTag v-for="tag in page.tags" :key="tag" :tag="tag" />
     </div>
 
-    <div class="flex flex-wrap gap-2 mt-6 print:hidden">
-      <button type="button" class="action" @click="copyMarkdown">
-        <Icon :name="copied ? 'tabler:check' : 'tabler:markdown'" size="18" />
-        {{ $t(copied ? "blog.copied-markdown" : "blog.copy-markdown") }}
-      </button>
-      <button type="button" class="action" @click="exportPdf()">
-        <Icon name="tabler:file-type-pdf" size="18" />
-        {{ $t("blog.export-pdf") }}
-      </button>
-    </div>
+    <img
+      v-if="page.image"
+      :src="page.image"
+      :alt="page.imageAlt ?? ''"
+      width="1200"
+      height="630"
+      class="cover mt-6"
+    />
 
-    <ContentRenderer :value="page" class="prose-content mt-10" />
+    <ContentRenderer :value="page" class="prose-content mt-8" />
 
     <BlogToc v-if="page.body?.toc?.links" :links="page.body.toc.links" />
   </article>
 </template>
+
+<style lang="scss" scoped>
+.icon-action {
+  @apply grid place-items-center w-11 h-11 border border-base-100 rounded transition-colors hover:border-ink;
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border: 1px solid var(--base-100);
+  border-radius: 0.375rem;
+  break-inside: avoid;
+
+  // On paper the cover is smaller, so the first block of text still fits on the first page
+  @media print {
+    width: 60%;
+  }
+}
+</style>
