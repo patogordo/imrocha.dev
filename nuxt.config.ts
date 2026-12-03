@@ -13,6 +13,21 @@ export default defineNuxtConfig({
       meta: [{ name: "theme-color", content: "#f6f2e8" }],
     },
   },
+  // Google Analytics (stream G-6H4E6L701X) and Microsoft Clarity, only on the published site
+  $production: {
+    app: {
+      head: {
+        script: [
+          { src: "https://www.googletagmanager.com/gtm.js?id=GTM-TP8CM8DS", async: true },
+          { innerHTML: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date())" },
+          {
+            innerHTML:
+              '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","znegdhnxxi")',
+          },
+        ],
+      },
+    },
+  },
   modules: [
     "@nuxtjs/tailwindcss",
     "@nuxt/icon",
