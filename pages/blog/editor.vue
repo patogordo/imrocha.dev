@@ -90,6 +90,18 @@ onKeyStroke("Escape", (event) => {
   full.value = false;
 });
 
+// Markdown alone, Markdown and preview side by side, the visual editor (formatted text, edited in place) or the
+// preview alone. The editor of code stays alive behind the others: its undo and redo still work.
+const MODES = [
+  { id: "markdown", icon: "tabler:markdown" },
+  { id: "split", icon: "tabler:layout-columns" },
+  { id: "visual", icon: "tabler:typography" },
+  { id: "read", icon: "tabler:eye" },
+] as const;
+type Mode = (typeof MODES)[number]["id"];
+const mode = useLocalStorage<Mode>("imrocha:editor-mode", "split");
+if (!MODES.some(({ id }) => id === mode.value)) mode.value = "split";
+
 // The bar in the middle: how much of the width is the editor. CSS keeps the minimum of each side.
 const MIN = 25;
 const MAX = 75;
@@ -238,14 +250,6 @@ const resetToSample = () => {
           <Icon name="tabler:file-type-pdf" size="18" />
           {{ $t("blog.export-pdf") }}
         </button>
-        <button type="button" class="action" :title="$t('editor.undo-keys')" @click="code?.run('undo')">
-          <Icon name="tabler:arrow-back-up" size="18" />
-          {{ $t("editor.undo") }}
-        </button>
-        <button type="button" class="action" :title="$t('editor.redo-keys')" @click="code?.run('redo')">
-          <Icon name="tabler:arrow-forward-up" size="18" />
-          {{ $t("editor.redo") }}
-        </button>
         <button type="button" class="action" @click="history?.show()">
           <Icon name="tabler:history" size="18" />
           {{ $t("editor.history") }}
@@ -254,15 +258,56 @@ const resetToSample = () => {
           <Icon name="tabler:restore" size="18" />
           {{ $t("editor.reset") }}
         </button>
+      </div>
+    </div>
+
+    <!-- The bar of the work area: how to see the text, what to do in this mode, undo and full screen -->
+    <div class="workbar max-lg:hidden print:hidden" :class="full ? '' : 'mt-8'">
+      <div role="group" :aria-label="$t('editor.mode')" class="modes">
+        <button
+          v-for="item in MODES"
+          :key="item.id"
+          type="button"
+          :aria-pressed="mode === item.id"
+          :title="$t(`editor.modes.${item.id}.hint`)"
+          @click="mode = item.id"
+        >
+          <Icon :name="item.icon" size="18" />
+          {{ $t(`editor.modes.${item.id}.name`) }}
+        </button>
+      </div>
+      <p class="flex items-center gap-2 min-w-0 text-sm leading-snug text-muted">
+        <Icon name="tabler:info-circle" size="16" class="shrink-0" />
+        {{ $t(`editor.modes.${mode}.tip`) }}
+      </p>
+      <div class="flex gap-2 ml-auto">
         <button
           type="button"
-          class="action"
-          :class="full ? 'ml-auto' : ''"
+          class="tool"
+          :aria-label="$t('editor.undo')"
+          :title="`${$t('editor.undo')} (${$t('editor.undo-keys')})`"
+          @click="code?.run('undo')"
+        >
+          <Icon name="tabler:arrow-back-up" size="20" />
+        </button>
+        <button
+          type="button"
+          class="tool"
+          :aria-label="$t('editor.redo')"
+          :title="`${$t('editor.redo')} (${$t('editor.redo-keys')})`"
+          @click="code?.run('redo')"
+        >
+          <Icon name="tabler:arrow-forward-up" size="20" />
+        </button>
+        <button
+          type="button"
+          class="tool"
+          :aria-label="$t(full ? 'editor.exit-full' : 'editor.full')"
+          :title="$t(full ? 'editor.exit-full' : 'editor.full')"
           :aria-pressed="full"
           @click="full = !full"
         >
-          <Icon :name="full ? 'tabler:minimize' : 'tabler:maximize'" size="18" />
-          {{ $t(full ? "editor.exit-full" : "editor.full") }}
+          <Icon :name="full ? 'tabler:minimize' : 'tabler:maximize'" size="20" />
         </button>
       </div>
     </div>
@@ -275,18 +320,20 @@ const resetToSample = () => {
     <div
       ref="panes"
       class="editor-panes"
-      :class="{ dragging }"
+      :class="{ dragging, solo: mode !== 'split' }"
       :style="{ '--split': `${split}%` }"
     >
+      <!-- A class and not v-show: the wrapper of a .client component does not pass the directive on -->
       <EditorCode
         ref="code"
         v-model="source"
-        class="print:hidden"
+        :class="mode === 'markdown' || mode === 'split' ? 'print:hidden' : 'hidden'"
         :label="$t('editor.write')"
         :placeholder="$t('editor.placeholder')"
       />
 
       <div
+        v-show="mode === 'split'"
         class="editor-bar print:hidden"
         role="separator"
         tabindex="0"
@@ -308,7 +355,9 @@ const resetToSample = () => {
       />
 
       <div
+        v-show="mode === 'split' || mode === 'read'"
         class="editor-preview relative min-w-0 overflow-y-auto p-6 border border-base-100 rounded"
+        :class="{ reading: mode === 'read' }"
         aria-live="polite"
       >
         <p
@@ -359,6 +408,7 @@ const resetToSample = () => {
         />
         <p v-if="!source.trim()" class="text-sm">{{ $t("editor.empty") }}</p>
       </div>
+      <EditorVisual v-if="mode === 'visual'" v-model="source" class="min-w-0 print:hidden" />
     </div>
     <EditorHistory ref="history" :versions="versions" :current="source" @restore="restoreVersion" />
   </section>
@@ -378,7 +428,7 @@ const resetToSample = () => {
   display: none;
   grid-template-columns: minmax(20rem, calc(var(--split) - 0.75rem)) 1.5rem minmax(26rem, 1fr);
   height: max(30rem, 100vh - 21rem);
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
 
   @media (min-width: 1024px) {
     display: grid;
@@ -388,6 +438,44 @@ const resetToSample = () => {
     cursor: col-resize;
     user-select: none;
   }
+
+  &.solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Alone, the preview has the width of a post
+.reading > * {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.workbar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+// Segmented: the mode in use is a sheet of paper on the darker strip
+.modes {
+  @apply inline-flex shrink-0 gap-1 p-1 rounded bg-base-200;
+
+  button {
+    @apply inline-flex items-center gap-2 h-9 px-3 rounded text-sm font-medium text-muted transition-colors;
+
+    &:hover {
+      @apply text-ink;
+    }
+
+    &[aria-pressed="true"] {
+      @apply bg-base-300 text-ink;
+      box-shadow: 0 0 0 1px var(--base-100);
+    }
+  }
+}
+
+.tool {
+  @apply grid place-items-center size-11 border border-base-100 rounded transition-colors hover:border-ink;
 }
 
 .editor-bar {

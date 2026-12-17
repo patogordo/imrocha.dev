@@ -177,7 +177,7 @@
     "reset-confirm": "Trocar o rascunho atual pelo exemplo? O texto atual vai ser perdido.",
     "parse-error": "Não deu para ler o frontmatter. Confira a sintaxe entre os dois ---.",
     "empty": "Escreva algo à esquerda para ver a prévia.",
-    "placeholder": "Escreva seu post em Markdown…",
+    "placeholder": "Escreva seu post em Markdown. Digite / para inserir um elemento…",
     "undo": "Desfazer",
     "redo": "Refazer",
     "undo-keys": "Ctrl+Z",
@@ -218,6 +218,83 @@
         "name": "Tutorial",
         "hint": "Passo a passo, falando com o leitor."
       }
-    }
+    },
+    "mode": "Modo do editor",
+    "modes": {
+      "markdown": {
+        "name": "Markdown",
+        "hint": "Só o Markdown, na largura toda",
+        "tip": "Digite / no começo de uma linha, ou clique com o botão direito no texto, para inserir um elemento do blog."
+      },
+      "split": {
+        "name": "Lado a lado",
+        "hint": "O Markdown e, ao lado, o post do jeito que vai ficar",
+        "tip": "Digite / no começo de uma linha, ou clique com o botão direito no texto, para inserir um elemento do blog."
+      },
+      "visual": {
+        "name": "Visual",
+        "hint": "Escreva no texto já formatado, como num editor de texto",
+        "tip": "Clique no texto para editar. Numa linha vazia, digite / para inserir um elemento. Os blocos especiais abrem o Markdown no lugar."
+      },
+      "read": {
+        "name": "Leitura",
+        "hint": "Só o post, do jeito que vai ficar no blog",
+        "tip": "Só a leitura, na largura de um post. Para escrever, troque de modo."
+      }
+    },
+    "insert-element": "Inserir elemento…",
+    "element-groups": {
+      "text": "Texto",
+      "blog": "Elementos do blog"
+    },
+    "elements": {
+      "h2": "Título",
+      "h3": "Subtítulo",
+      "list": "Lista",
+      "numbered": "Lista numerada",
+      "tasks": "Lista de tarefas",
+      "quote": "Citação",
+      "table": "Tabela",
+      "divider": "Linha divisória",
+      "link": "Link",
+      "image": "Imagem",
+      "info": "Aviso",
+      "success": "Dica",
+      "warning": "Cuidado",
+      "error": "Não faça",
+      "code": "Bloco de código",
+      "code-group": "Código em abas",
+      "diagram": "Diagrama",
+      "grid": "Imagens lado a lado",
+      "steps": "Passos",
+      "collapse": "Recolhível",
+      "cta": "Chamada (CTA)",
+      "button": "Botão",
+      "kbd": "Tecla",
+      "mark": "Marca-texto"
+    },
+    "words": {
+      "title": "Título",
+      "subtitle": "Subtítulo",
+      "item": "Item",
+      "task": "Tarefa",
+      "quote": "Uma frase",
+      "column": "Coluna",
+      "text": "Texto",
+      "alt": "Descrição da imagem",
+      "tip": "Dica",
+      "careful": "Cuidado",
+      "dont": "Não faça",
+      "start": "Início",
+      "end": "Fim",
+      "step": "Passo",
+      "button": "Botão"
+    },
+    "visual-markdown": "Markdown deste bloco",
+    "visual-edit": "Editar o Markdown deste bloco",
+    "visual-frontmatter": "Título, data, tags e capa ficam no frontmatter. Clique para editar.",
+    "visual-placeholder": "Escreva, ou digite / para inserir um elemento",
+    "visual-add": "Novo parágrafo",
+    "visual-link": "Endereço do link:"
   }
 }

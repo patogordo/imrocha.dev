@@ -177,7 +177,7 @@
     "reset-confirm": "Replace the current draft with the sample? The current text will be lost.",
     "parse-error": "Could not read the frontmatter. Check the syntax between the two ---.",
     "empty": "Write something on the left to see the preview.",
-    "placeholder": "Write your post in Markdown…",
+    "placeholder": "Write your post in Markdown. Type / to insert an element…",
     "undo": "Undo",
     "redo": "Redo",
     "undo-keys": "Ctrl+Z",
@@ -218,6 +218,83 @@
         "name": "Tutorial",
         "hint": "Step by step, talking to the reader."
       }
-    }
+    },
+    "mode": "Editor mode",
+    "modes": {
+      "markdown": {
+        "name": "Markdown",
+        "hint": "Only the Markdown, full width",
+        "tip": "Type / at the start of a line, or right-click the text, to insert a blog element."
+      },
+      "split": {
+        "name": "Side by side",
+        "hint": "The Markdown and, next to it, the post as it will look",
+        "tip": "Type / at the start of a line, or right-click the text, to insert a blog element."
+      },
+      "visual": {
+        "name": "Visual",
+        "hint": "Write on the formatted text, as in a word processor",
+        "tip": "Click the text to edit it. On an empty line, type / to insert an element. Special blocks open their Markdown in place."
+      },
+      "read": {
+        "name": "Reading",
+        "hint": "Only the post, as it will look on the blog",
+        "tip": "Reading only, at the width of a post. Switch modes to write."
+      }
+    },
+    "insert-element": "Insert element…",
+    "element-groups": {
+      "text": "Text",
+      "blog": "Blog elements"
+    },
+    "elements": {
+      "h2": "Heading",
+      "h3": "Subheading",
+      "list": "List",
+      "numbered": "Numbered list",
+      "tasks": "Task list",
+      "quote": "Quote",
+      "table": "Table",
+      "divider": "Divider",
+      "link": "Link",
+      "image": "Image",
+      "info": "Note",
+      "success": "Tip",
+      "warning": "Careful",
+      "error": "Don't",
+      "code": "Code block",
+      "code-group": "Code in tabs",
+      "diagram": "Diagram",
+      "grid": "Images side by side",
+      "steps": "Steps",
+      "collapse": "Collapsible",
+      "cta": "Call to action (CTA)",
+      "button": "Button",
+      "kbd": "Key",
+      "mark": "Highlight"
+    },
+    "words": {
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "item": "Item",
+      "task": "Task",
+      "quote": "A sentence",
+      "column": "Column",
+      "text": "Text",
+      "alt": "Image description",
+      "tip": "Tip",
+      "careful": "Careful",
+      "dont": "Don't",
+      "start": "Start",
+      "end": "End",
+      "step": "Step",
+      "button": "Button"
+    },
+    "visual-markdown": "Markdown of this block",
+    "visual-edit": "Edit the Markdown of this block",
+    "visual-frontmatter": "Title, date, tags and cover live in the frontmatter. Click to edit.",
+    "visual-placeholder": "Write, or type / to insert an element",
+    "visual-add": "New paragraph",
+    "visual-link": "Link address:"
   }
 }

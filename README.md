@@ -36,6 +36,8 @@ yarn dev
 | Tecnologias | `components/skills/Index.vue` e os ícones próprios em `assets/icons` |
 | Posts | `content/blog`, em Markdown, e a tradução em inglês no mesmo caminho dentro de `content/en` (o endereço é o mesmo, o idioma escolhe a versão). `image` e `imageAlt` no frontmatter dão a capa e a imagem de compartilhamento. Os elementos (callout, CTA, abas, diagramas...) ficam em `components/content` e `assets/scss/prose.scss` |
 | Instruções para IA e exemplo do editor | `config/ai-instructions` e `config/editor-sample.md` |
+| Elementos do menu `/` do editor | `components/editor/SlashMenu.vue`, com os nomes em `editor.elements` nos textos |
+| Modo Visual do editor | `components/editor/Visual.client.vue` e `utils/blocks.ts` (`yarn test` confere) |
 | Cores | `assets/scss/variables.scss` |
 | Animações | `assets/scss/motion.scss` |
 | Pato | `components/site/Pond.vue` |
